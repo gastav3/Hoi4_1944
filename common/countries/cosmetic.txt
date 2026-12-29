@@ -1955,7 +1955,7 @@ ROM_communism_1944 = {
 
 FIN_axis_1944 = {
 	color = rgb { 177 177 177 }
-	color_ui = rgb { 122 145 93 }
+	color_ui = rgb { 255 255 255 }
 }
 
 HUN_axis_1944 = {
@@ -1975,7 +1975,7 @@ HUN_axis_puppet_2_1944 = {
 
 GER_fascism_1944 = {
 	color = rgb { 77 80 70 }
-	color_ui = rgb { 122 145 93 }
+	color_ui = rgb { 138 155 116 }
 }
 
 CRO_fascism_1944 = {
@@ -2010,7 +2010,7 @@ SLO_fascism_1944 = {
 
 SOV_1944 = {
 	color = rgb { 109 11 19 }
-	color_ui = rgb { 122 145 93 }
+	color_ui = rgb { 163 17 31 }
 }
 
 ROM_CRO_legionary_state = {

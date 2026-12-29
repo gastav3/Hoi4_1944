@@ -11,6 +11,8 @@ GRE_setup_puppet = {
 
 			hidden_effect = {
 				GRE = {
+					# Name the occupied government before the civil war announcement.
+					set_cosmetic_tag = GRE_fascism
 					start_civil_war = {
 						ideology = neutrality
 						size = 0
