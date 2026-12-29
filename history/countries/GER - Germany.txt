@@ -3361,7 +3361,7 @@ if = {
 
 	add_equipment_to_stockpile = {
 		type = infantry_equipment_1
-		amount = 9000
+		amount = 19000
 	}
 
 	add_equipment_to_stockpile = {
@@ -3371,13 +3371,13 @@ if = {
 
 	add_equipment_to_stockpile = {
 		type = infantry_equipment_2
-		amount = 1100
+		amount = 4100
 		producer = SOV
 	}
 
 	add_equipment_to_stockpile = {
 		type = infantry_equipment_2
-		amount = 1100
+		amount = 4100
 		producer = ITA
 	}
 
@@ -3401,7 +3401,7 @@ if = {
 
 	add_equipment_to_stockpile = {
         type = support_equipment_1
-        amount = 1410
+        amount = 1910
     }
 
 	add_equipment_to_stockpile = {
@@ -3426,7 +3426,7 @@ if = {
 
 	add_equipment_to_stockpile = {
         type = anti_air_equipment_1
-        amount = 540
+        amount = 940
     }
 
 	add_equipment_to_stockpile = {
@@ -3446,7 +3446,7 @@ if = {
 
 	add_equipment_to_stockpile = {
         type = mechanized_equipment_2
-        amount = 400
+        amount = 500
     }
 
 	add_equipment_to_stockpile = {

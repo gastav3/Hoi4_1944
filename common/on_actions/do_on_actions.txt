@@ -294,7 +294,7 @@ GER = {
 	add_ideas = {
 		totaler_krieg_economy
 	}
-	add_manpower = -1200000
+	add_manpower = -1000000
 }
 
 
