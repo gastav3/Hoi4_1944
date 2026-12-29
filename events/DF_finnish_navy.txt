@@ -1,0 +1,110 @@
+add_namespace = df_fleet
+
+# Resolve before any player-facing popup. A lost foothold or separate peace
+# during the hour aborts the raid. Ship selection is national, not port-local.
+country_event = {
+	id = df_fleet.1
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		tag = GER
+		has_country_flag = df_finnish_raid_pending
+	}
+	immediate = {
+		clr_country_flag = df_finnish_raid_pending
+		if = {
+			limit = {
+				tag = GER
+				has_capitulated = no
+				country_exists = FIN
+				has_war_with = FIN
+				NOT = { is_in_faction_with = FIN }
+				FIN = {
+					has_capitulated = no
+					has_idea = FIN_armistice_effect
+					NOT = { has_war_with = SOV }
+					OR = {
+						has_navy_size = { unit = heavy_cruiser size > 0 }
+						has_navy_size = { unit = submarine size > 0 }
+					}
+				}
+				OR = {
+					AND = {
+						controls_province = 11105 # Helsinki
+						divisions_in_state = { state = 111 size > 1 }
+					}
+					AND = {
+						controls_province = 3083 # Turku
+						divisions_in_state = { state = 926 size > 1 }
+					}
+				}
+			}
+			random_list = {
+				50 = {
+					FIN = {
+						if = {
+							limit = { has_navy_size = { unit = heavy_cruiser size > 0 } }
+							transfer_ship = { type = heavy_cruiser prefer_name = "Väinämöinen" target = GER }
+						}
+						if = {
+							limit = { has_navy_size = { unit = submarine size > 0 } }
+							transfer_ship = { type = submarine prefer_name = "Vetehinen" target = GER }
+						}
+						if = {
+							limit = { has_navy_size = { unit = submarine size > 0 } }
+							transfer_ship = { type = submarine prefer_name = "Vesihiisi" target = GER }
+						}
+					}
+					country_event = { id = df_fleet.2 }
+					FIN = { country_event = { id = df_fleet.2 } }
+				}
+				50 = {
+					FIN = {
+						if = {
+							limit = { has_navy_size = { unit = heavy_cruiser size > 0 } }
+							destroy_ships = { type = heavy_cruiser count = 1 }
+						}
+						if = {
+							limit = { has_navy_size = { unit = submarine size > 0 } }
+							destroy_ships = { type = submarine count = 1 }
+						}
+						if = {
+							limit = { has_navy_size = { unit = submarine size > 0 } }
+							destroy_ships = { type = submarine count = 1 }
+						}
+					}
+					country_event = { id = df_fleet.3 }
+					FIN = { country_event = { id = df_fleet.3 } }
+				}
+			}
+		}
+		else = {
+			add_political_power = 25
+			country_event = { id = df_fleet.4 }
+		}
+	}
+}
+
+country_event = {
+	id = df_fleet.2
+	title = df_fleet.2.t
+	desc = df_fleet.2.d
+	is_triggered_only = yes
+	option = { name = df_fleet.2.a }
+}
+
+country_event = {
+	id = df_fleet.3
+	title = df_fleet.3.t
+	desc = df_fleet.3.d
+	is_triggered_only = yes
+	option = { name = df_fleet.3.a }
+}
+
+country_event = {
+	id = df_fleet.4
+	title = df_fleet.4.t
+	desc = df_fleet.4.d
+	is_triggered_only = yes
+	option = { name = df_fleet.4.a }
+}

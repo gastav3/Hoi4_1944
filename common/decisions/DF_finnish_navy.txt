@@ -1,0 +1,48 @@
+# Downfall's finland.switch.side.2 applies FIN_armistice_effect for 30 days.
+# No fixed September date: follow the actual peace, not the calendar.
+war_measures = {
+	df_seize_finnish_navy = {
+		icon = generic_prepare_civil_war
+		allowed = { original_tag = GER }
+		visible = {
+			NOT = { has_country_flag = df_finnish_raid_spent }
+			tag = GER
+			has_capitulated = no
+			country_exists = FIN
+			has_war_with = FIN
+			NOT = { is_in_faction_with = FIN }
+			FIN = {
+				has_capitulated = no
+				has_idea = FIN_armistice_effect
+				NOT = { has_war_with = SOV }
+				OR = {
+					has_navy_size = { unit = heavy_cruiser size > 0 }
+					has_navy_size = { unit = submarine size > 0 }
+				}
+			}
+		}
+		available = {
+			OR = {
+				AND = {
+					controls_province = 11105 # Helsinki
+					divisions_in_state = { state = 111 size > 1 }
+				}
+				AND = {
+					controls_province = 3083 # Turku
+					divisions_in_state = { state = 926 size > 1 }
+				}
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 1 }
+		complete_effect = {
+			custom_effect_tooltip = df_finnish_raid_tt
+			hidden_effect = {
+				set_country_flag = df_finnish_raid_spent
+				set_country_flag = { flag = df_finnish_raid_pending days = 2 }
+				country_event = { id = df_fleet.1 hours = 1 }
+			}
+		}
+	}
+}
