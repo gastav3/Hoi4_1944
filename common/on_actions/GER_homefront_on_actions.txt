@@ -19,10 +19,29 @@ on_actions = {
 				set_country_flag = GER_homefront_1_done
 				country_event = { id = ger_homefront.1 }
 			}
-			# 2. 14 October 1944: Rommel's death (story only if the author's July plot event already retired him)
+			# Kluge was recalled in August, not removed on the day of the plot.
+			if = {
+				limit = {
+					date > 1944.8.18
+					date < 1944.9.1
+					has_government = fascism
+					has_war_with = ENG
+					has_character = GER_gunther_von_kluge
+					NOT = { has_country_flag = df_plot_kluge_done }
+					OR = {
+						has_country_flag = df_plot_limited_inquiry
+						has_country_flag = df_plot_full_inquiry
+					}
+				}
+				set_country_flag = df_plot_kluge_done
+				country_event = { id = df_plot.1 }
+			}
+			# 2. Preserve the October event on the historical route and on old saves.
 			if = {
 				limit = {
 					NOT = { has_country_flag = GER_homefront_2_done }
+					NOT = { has_country_flag = df_plot_limited_inquiry }
+					has_character = GER_erwin_rommel
 					date > 1944.10.13
 					date < 1945.1.1
 					has_war = yes
