@@ -26,7 +26,7 @@ seize_some_trucks:0 "Seize civilian trucks"
 seize_some_trucks_desc:0 ""
 
 dig_in_and_hold:0 "Dig in and hold"
-dig_in_and_hold_desc:0 "Dig deeper!"
+dig_in_and_hold_desc:0 "Hold the line for 12 days. This decision has a 90-day cooldown and requires our alliance strength ratio to be below 75%."
 
 RKO_expand_ostland_east:0 "Expand Reichskommissariat Ostland eastwards"
 RKO_expand_ostland_east_desc:0 "Place the occupied territory eastwards of Reichskommissariat Ostland into our adminitration."
@@ -160,8 +160,8 @@ romania.cancel.switch.side.2.t:0 "Romanian goverment under german control"
 romania.cancel.switch.side.2.d:0 "Germany launched their so called Operation Margarethe II which took control of the romainan goverment.\nThere will be no more negotiations."
 
 finland.switch.side.1:0 "Finland is negotiating"
-finland.switch.side.1.t:0 "Finland is negotiating with the soviets."
-finland.switch.side.1.d:0 "We have received information that the finland are preparing to betray us."
+finland.switch.side.1.t:0 "Finland is negotiating with the Soviets"
+finland.switch.side.1.d:0 "Finland has opened armistice talks with the Soviet Union. We have 14 days to withdraw our forces from Finland before it changes sides."
 
 bulgaria.switch.side.1:0 "Bulgaria is negotiating"
 bulgaria.switch.side.1.t:0 "Bulgaria is negotiating with the soviets."

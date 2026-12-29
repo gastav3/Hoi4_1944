@@ -15,7 +15,11 @@ war_measures = {
 			OR = {
 
 				FIN = { check_variable = { surrender_progress > FIN_surrender_limit } }
-				GER = { surrender_progress > 0.05 }
+				# German losses alone should not trigger talks after the Axis takes Leningrad.
+				AND = {
+					GER = { surrender_progress > 0.05 }
+					SOV = { controls_province = 3151 }
+				}
 			}
 			date > 1944.7.25
 
@@ -71,7 +75,7 @@ war_measures = {
 
 
 		complete_effect = {
-				#GER = { country_event = finland.switch.side.1 }
+				GER = { country_event = finland.switch.side.1 }
 				every_country = {
 					limit = {
 							has_war = yes
