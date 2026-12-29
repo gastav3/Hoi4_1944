@@ -1,0 +1,9 @@
+﻿l_english:
+ df_marg_launch:0 "Launch Operation Margarethe II"
+ df_marg_odds:0 "Costs §Y50 political power§! while Romania is negotiating and still controls Bucharest and Ploiești. Success depends on German divisions in Muntenia: §Y25%§! with 0–1, §Y50%§! with 2–3, §Y75%§! with 4 or more.\nSuccess: Romania becomes an integrated puppet, loses 15 stability and 20 war support points, and suffers −25% local resource output for 30 days. No Romanian units are handed to Moscow.\nFailure: Germany loses 5 war support points and the original deadline remains. An invalid attempt costs nothing."
+ df_marg.1.t:0 "The Government Holds Bucharest"
+ df_marg.1.d:0 "Romanian troops have blocked the roads into the capital and secured the ministries. The German attempt to take control has failed. The original deadline for Romania’s armistice talks has not changed."
+ df_marg.1.a:0 "Reassess the front."
+ df_marg.2.t:0 "The Order Cannot Be Carried Out"
+ df_marg.2.d:0 "The operation requires 50 political power, active Romanian armistice talks, and a Romanian ally still holding Bucharest and Ploiești against the Soviet Union. No political power has been spent."
+ df_marg.2.a:0 "Cancel the operation."

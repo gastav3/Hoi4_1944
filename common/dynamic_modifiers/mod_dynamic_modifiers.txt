@@ -76,5 +76,5 @@ ROM_blown_up_oil_fields = {
 	enable = { always = yes }
 	icon = GFX_modifiers_sabotaged_resource
 
-	state_resources_factor = -1
+	state_resources_factor = -0.25
 }

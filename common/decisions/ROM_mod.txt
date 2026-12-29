@@ -111,7 +111,7 @@ war_measures = {
 
 	complete_effect = {
 
-		GER = { country_event = romania.switch.side.2 } #choice for germany
+		GER = { country_event = { id = romania.switch.side.2 hours = 1 } } #choice for germany
 		every_country = {
 			limit = {
 					has_war = yes

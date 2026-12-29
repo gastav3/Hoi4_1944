@@ -450,76 +450,69 @@ country_event = {
 	}
 
 	option = {
-		name = "Launch Operation Margarethe II"
-
-		GER = {
-			add_manpower = -50000 
-			add_political_power = -250
-			add_war_support = -0.1
-		}
-
-		ROM = {
-			add_stability = -0.25
-			add_war_support = -0.4
-			add_manpower = -75000 
-
-			transfer_units_fraction = {
-				target = SOV
-				size = 0.5
-				stockpile_ratio = 0.25
-				army_ratio = 0.5
-				navy_ratio = 1.0
-				air_ratio = 0.75
-		}
-
-		add_timed_idea = { idea = dont_surrender_mod days = 365 }
-
-		46 = {
+		name = df_marg_launch
+		custom_effect_tooltip = df_marg_odds
+		# A human can leave the popup open beyond the 12-day decision.
+		# Resolve against the live situation, not the snapshot at popup time.
+		hidden_effect = {
 			if = {
-				limit = { controller = { tag = ROM }}
-
-				damage_building = {
-					type = supply_node
-					damage = 0.21
+				limit = {
+					tag = GER
+					has_capitulated = no
+					has_war_with = SOV
+					NOT = { has_political_power < 50 }
+					country_exists = ROM
+					ROM = {
+						has_decision = ROM_surrender_soviet
+						is_in_faction_with = GER
+						is_puppet = no
+						has_capitulated = no
+						has_war_with = SOV
+						controls_province = 9617 # Bucharest
+						controls_province = 3663 # Ploiesti
+					}
 				}
-
-				damage_building = {
-					type = infrastructure
-					damage = 1
-				}
-				
-				damage_building = {
-					type = rail_way
-					damage = 2
-				}
-
-				damage_building = {
-					type = air_base
-					damage = 4
-				}
-
-				add_dynamic_modifier = {
-					modifier = ROM_blown_up_oil_fields days = 90
+				add_political_power = -50
+				random_list = {
+					# Relative weights 1:3, 3:3 or 9:3 according to GER divisions in Muntenia.
+					1 = {
+						modifier = { factor = 3 divisions_in_state = { state = 46 size > 1 } }
+						modifier = { factor = 3 divisions_in_state = { state = 46 size > 3 } }
+						ROM = {
+							add_stability = -0.15
+							add_war_support = -0.20
+							set_cosmetic_tag = ROM_fascism_puppet_1944
+						}
+						set_autonomy = { target = ROM autonomy_state = autonomy_integrated_puppet end_wars = no }
+						# AI Romania already granted Germany rights to state 46 on startup.
+						46 = { add_dynamic_modifier = { modifier = ROM_blown_up_oil_fields days = 30 } }
+						set_variable = { var = rom_switch value = 0 }
+						# The original cancel_effect sends the success message.
+					}
+					3 = {
+						add_war_support = -0.05
+						set_variable = { var = rom_switch value = 1 }
+						country_event = { id = df_marg.1 }
+					}
 				}
 			}
-		}
-	}
-
-		#every_state = {
-			#limit = { 
-				#is_core_of = ROM
-				#NOT = { is_fully_controlled_by = ROM }
-			# }
-			 #SOV = { transfer_state = PREV }
-		#}
-
-		ROM = { set_cosmetic_tag = ROM_fascism_puppet_1944 }
-
-		GER = {
-			set_autonomy = { target = ROM autonomy_state = autonomy_integrated_puppet end_wars = no }
+			else = {
+				if = {
+					limit = { country_exists = ROM ROM = { has_decision = ROM_surrender_soviet } }
+					set_variable = { var = rom_switch value = 1 }
+				}
+				country_event = { id = df_marg.2 }
+			}
 		}
 
 		ai_chance = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_political_power < 50
+					NOT = { ROM = { controls_province = 9617 controls_province = 3663 } }
+				}
+			}
 			base = 1
 			modifier = {
 				factor = 25
@@ -531,8 +524,6 @@ country_event = {
 				}
 			}
 		}
-
-		custom_effect_tooltip = "Stop romania from switching sides."
 	}
 }
 
@@ -605,6 +596,7 @@ country_event = {
 
 			if = {
 				limit = {
+					NOT = { is_puppet_of = GER }
 					has_capitulated = no
 				}
 				
