@@ -2373,7 +2373,7 @@ country_event = {
 		custom_effect_tooltip = rhine.defence.0.tt
 
 		#add_manpower = -25000§
-		add_political_power = -100
+		add_political_power = -25
 		add_war_support = -0.05
 
 		hidden_effect = {
