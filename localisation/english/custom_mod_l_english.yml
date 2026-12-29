@@ -149,14 +149,14 @@ sweden.join.germany.1.d:0 "Should we join the axis?"
 
 romania.switch.side.1:0 "Romania is negotiating"
 romania.switch.side.1.t:0 "Romania is negotiating with the soviets."
-romania.switch.side.1.d:0 "We have received information that the romanians are preparing to betray us. \nStop them by taking back the lost territory whitin 12 days.\n\nWe could also seize control of the country..."
+romania.switch.side.1.d:0 "Romania is seeking an armistice with Moscow. Retaking lost territory within 12 days may halt the talks. Germany can also attempt to seize the capital and secure the oil fields."
 
 romania.cancel.switch.side.1:0 "Romanian counter-offensive"
 romania.cancel.switch.side.1.t:0 "Our Romanian counter-offensive was successful."
 romania.cancel.switch.side.1.d:0 "Romania has withdrawn from negotiations with the Soviets, for now."
 
-romania.cancel.switch.side.2:0 "Romanian goverment under german control"
-romania.cancel.switch.side.2.t:0 "Romanian goverment under german control"
+romania.cancel.switch.side.2:0 "Bucharest Under German Control"
+romania.cancel.switch.side.2.t:0 "Bucharest Under German Control"
 romania.cancel.switch.side.2.d:0 "German forces have seized the ministries in Bucharest and secured the Ploiești oil fields. Romania remains in the war under German control. Disruption will reduce local resource output for 30 days."
 
 finland.switch.side.1:0 "Finland is negotiating"
@@ -376,7 +376,7 @@ CHI_request_supply_usa:0 "Request Lend-Lease from USA"
 CHI_request_supply_usa_desc:0 "Fly in supplies from india to Kunming"
 
 MOD_transportation_difficulties_modifier:0 "Transportation difficulties"
-ROM_blown_up_oil_fields:0 "Oil fields destroyed"
+ROM_blown_up_oil_fields:0 "Oil production disrupted"
 
 SIA_THAI_fascism: "Thailand"
 NOR_REICH_fascism: "Reichskommissariat Norwegen"
