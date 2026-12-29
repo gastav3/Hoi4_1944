@@ -263,6 +263,11 @@ set_grand_doctrine = new_operational_integrity
 		limit = {
 			has_dlc = "Death or Dishonor"
 		}
+		# Downfall's pre-completed 1939 and 1944 focuses use the original Romanian tree.
+		if = {
+			limit = { has_dlc = "To The Bitter End" }
+			load_focus_tree = { tree = romanian_focus }
+		}
 		complete_national_focus = ROM_preserve_greater_romania
 		complete_national_focus = ROM_army_maneuvers
 		complete_national_focus = ROM_expand_the_air_force

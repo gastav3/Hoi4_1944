@@ -11,5 +11,5 @@ tags={
 }
 name="1944 - Downfall"
 picture="thumbnail.png"
-supported_version="1.19.4.1"
+supported_version="1.20.2.1"
 remote_file_id="3070639276"
