@@ -1,0 +1,77 @@
+add_namespace = df_norden
+
+country_event = {
+	id = df_norden.1
+	title = df_norden.1.t
+	desc = df_norden.1.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = df_norden.1.a
+		add_political_power = 5
+		ai_chance = { base = 85 }
+	}
+	option = {
+		name = df_norden.1.b
+		add_political_power = -5
+		custom_effect_tooltip = df_norden.archive_tt
+		hidden_effect = { country_event = { id = df_norden.3 days = 120 } }
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = df_norden.1.c
+		trigger = {
+			controls_province = 11305
+			OR = {
+				OR = { controls_province = 6287 any_allied_country = { controls_province = 6287 } }
+				OR = { controls_province = 6115 any_allied_country = { controls_province = 6115 } }
+			}
+		}
+		add_political_power = -10
+		custom_effect_tooltip = df_norden.print_tt
+		hidden_effect = {
+			set_country_flag = { flag = DF_norden_printing days = 182 }
+			country_event = { id = df_norden.2 days = 30 }
+			country_event = { id = df_norden.2 days = 60 }
+			country_event = { id = df_norden.2 days = 90 }
+			country_event = { id = df_norden.2 days = 120 }
+			country_event = { id = df_norden.2 days = 150 }
+			country_event = { id = df_norden.2 days = 180 }
+		}
+		ai_chance = { base = 5 }
+	}
+}
+
+# Six independent checks. Do not invoke the existing SS recruitment
+# events, which may create divisions or consume their one-time flags.
+country_event = {
+	id = df_norden.2
+	is_triggered_only = yes
+	hidden = yes
+	trigger = { tag = GER has_country_flag = DF_norden_printing }
+	immediate = {
+		if = {
+			limit = {
+				has_government = fascism
+				has_war = yes
+				has_capitulated = no
+				controls_province = 11305
+			}
+			if = { limit = { OR = { controls_province = 6287 any_allied_country = { controls_province = 6287 } } } add_manpower = 50 }
+			if = { limit = { OR = { controls_province = 6115 any_allied_country = { controls_province = 6115 } } } add_manpower = 50 }
+		}
+		else = { clr_country_flag = DF_norden_printing }
+	}
+}
+
+country_event = {
+	id = df_norden.3
+	title = df_norden.3.t
+	desc = df_norden.3.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	trigger = { tag = GER controls_province = 11305 has_capitulated = no }
+	option = { name = df_norden.3.a }
+}

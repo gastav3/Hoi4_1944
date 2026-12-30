@@ -1,0 +1,11 @@
+﻿l_english:
+ df_norden.1.t:0 "The Last Issue of Der Norden"
+ df_norden.1.d:0 "The printer in Lübeck has enough paper for one more issue. On the editor’s desk lie the proofs of Der Norden, the magazine of the Nordische Gesellschaft, and two bundles of correspondence from Copenhagen and Oslo.\n\nFor years Alfred Rosenberg’s office has used the magazine to promote the idea of Nordic kinship. Now the letters arriving from Scandinavia are increasingly about the fate of relatives serving in German uniform. The editors want permission to keep a smaller edition in circulation."
+ df_norden.1.a:0 "Print the final issue and release the paper allocation."
+ df_norden.1.b:0 "Close the magazine, but preserve the correspondence."
+ df_norden.1.c:0 "Keep a smaller Nordic edition in circulation."
+ df_norden.archive_tt:0 "If we still hold Lübeck in 120 days, the archivist will report back."
+ df_norden.print_tt:0 "For six months, every 30 days, gain §G50§! manpower from Danish volunteers if our side holds Copenhagen and §G50§! from Norwegian volunteers if it holds Oslo. Maximum §G600§! in total. Publication requires a fascist Germany at war, still holding Lübeck and yet to capitulate."
+ df_norden.3.t:0 "Letters from the North"
+ df_norden.3.d:0 "The last crates have been catalogued in Lübeck. Among the exhibition programmes and bound volumes of Der Norden are letters from families in Denmark and Norway. Some ask for a field post address. Others enclose the last postcard they received from a son near Narva. The editors kept a separate file for the letters they could never answer."
+ df_norden.3.a:0 "Send the outstanding enquiries to the tracing office."

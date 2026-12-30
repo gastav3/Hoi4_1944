@@ -1,0 +1,19 @@
+on_actions = {
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = {
+					date > 1944.9.30
+					date < 1944.11.1
+					has_government = fascism
+					has_war = yes
+					has_capitulated = no
+					controls_province = 11305
+					NOT = { has_country_flag = DF_norden_seen }
+				}
+				set_country_flag = DF_norden_seen
+				country_event = { id = df_norden.1 }
+			}
+		}
+	}
+}
