@@ -8,9 +8,9 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = df_front.1.a
-		trigger = { has_fuel > 1499 NOT = { command_power < 15 } controls_province = 9363 has_war_with = ENG }
+		trigger = { has_fuel > 1499 NOT = { command_power < 15 } OR = { controls_province = 9363 any_allied_country = { controls_province = 9363 } } has_war_with = ENG }
 		if = {
-			limit = { controls_province = 9363 has_war_with = ENG }
+			limit = { OR = { controls_province = 9363 any_allied_country = { controls_province = 9363 } } has_war_with = ENG }
 			add_command_power = -15
 			add_fuel = -1500
 			set_country_flag = { flag = DF_defending_9363 days = 10 }
@@ -21,7 +21,7 @@ country_event = {
 	option = {
 		name = df_front.1.b
 		if = {
-			limit = { controls_province = 9363 has_war_with = ENG }
+			limit = { OR = { controls_province = 9363 any_allied_country = { controls_province = 9363 } } has_war_with = ENG }
 			# Local fieldworks
 			set_country_flag = { flag = DF_defending_9363 days = 10 }
 			36 = { add_province_modifier = { static_modifiers = { DF_arnhem_bridges } days = 10 province = { id = 9363 } } }
@@ -48,7 +48,7 @@ country_event = {
 	trigger = { has_war_with = ENG has_capitulated = no ENG = { has_capitulated = no } }
 	immediate = {
 		if = {
-			limit = { controls_province = 9363 }
+			limit = { OR = { controls_province = 9363 any_allied_country = { controls_province = 9363 } } }
 			country_event = { id = df_front.4 }
 			ENG = { country_event = { id = df_front.4 } }
 		}
