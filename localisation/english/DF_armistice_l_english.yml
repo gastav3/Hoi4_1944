@@ -1,0 +1,4 @@
+﻿l_english:
+ df_armistice.1.t:0 "The Finnish Armistice — Foreign Volunteers"
+ df_armistice.1.d:0 "A week has passed since Finland left the war against the Soviet Union. The Finnish Army is sending men home, but some of the veterans have other plans.\n\nReports from Norway list Finnish reservists and Swedish volunteers who served on the Finnish front among the men asking to continue the fight. Several groups have arrived together, still under the junior officers they served with in Karelia."
+ df_armistice.1.a:0 "Assign them to the replacement battalions."

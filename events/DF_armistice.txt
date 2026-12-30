@@ -1,0 +1,33 @@
+add_namespace = df_armistice
+
+# Alternate-history volunteer numbers. The five outcomes are equally likely.
+country_event = {
+	id = df_armistice.1
+	title = df_armistice.1.t
+	desc = df_armistice.1.d
+	picture = GFX_report_event_german_volunteers
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = GER
+		has_capitulated = no
+		has_war_with = SOV
+		country_exists = FIN
+		NOT = { is_in_faction_with = FIN }
+		FIN = {
+			has_idea = FIN_armistice_effect
+			NOT = { has_war_with = SOV }
+		}
+	}
+	option = {
+		name = df_armistice.1.a
+		army_experience = 5
+		random_list = {
+			20 = { add_manpower = 1000 }
+			20 = { add_manpower = 1500 }
+			20 = { add_manpower = 2000 }
+			20 = { add_manpower = 2500 }
+			20 = { add_manpower = 3000 }
+		}
+	}
+}

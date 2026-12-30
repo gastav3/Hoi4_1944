@@ -868,6 +868,12 @@ country_event = {
 			add_timed_idea = { idea = FIN_armistice_effect days = 30 }
 		}
 
+		# Count seven days from the actual switch, not the start of negotiations.
+		if = {
+			limit = { country_exists = GER }
+			GER = { country_event = { id = df_armistice.1 days = 7 } }
+		}
+
 		FIN = {
 			diplomatic_relation = {
 				country = SOV
