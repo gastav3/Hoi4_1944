@@ -257,11 +257,11 @@ GER_measures_konr_manpower = {
 # Emergency Railway Repair Programme: the 90-day bonus is the decision's own
 # modifier (GER_measures_decisions.txt); nothing else happens.
 
-# Send the Student Companies to the Front: 20,000 men, and a lasting spirit
+# Send the Student Companies to the Front: 25,000 men and a 180-day spirit
 # (-5% research speed, -1% stability).
 GER_measures_student_companies = {
-	add_manpower = 20000
-	add_ideas = GER_measures_student_companies_spirit
+	add_manpower = 25000
+	add_timed_idea = { idea = GER_measures_student_companies_spirit days = 180 }
 }
 
 # Call on Citizens to Hand In Their Weapons: old and mixed private weapons
