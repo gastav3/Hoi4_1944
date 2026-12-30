@@ -1,4 +1,12 @@
 ﻿l_english:
  ger_dday.1.t:0 "The Invasion Beaten Back"
- ger_dday.1.d:0 "The enemy's invasion of France has failed. After days of fighting on the beaches and behind them, the last of his bridgeheads has been wiped out, and his troops have been killed, taken prisoner or driven back to their ships. The Atlantic Wall has held.\n\nIt will be a long time before the enemy can try again."
+ ger_dday.1.d:0 "The enemy's invasion of France has failed. After days of fighting on the beaches and behind them, the last of his bridgeheads has been wiped out, and his troops have been killed, taken prisoner or driven back to their ships. The Atlantic Wall has held.\n\nOur recovery teams have begun sorting the rifles, guns and stores left behind on the beaches."
  ger_dday.1.a:0 "The coast is ours again."
+ GER_dday_atlantic_wall_holds:0 "The Atlantic Wall Holds"
+ GER_dday_atlantic_wall_holds_desc:0 "The last bridgehead has fallen. Units returning from the coast have time to regroup, replace exhausted men and bring their formations back to strength."
+ ger_dday.2.t:0 "The Disaster in Normandy"
+ ger_dday.2.d:0 "The last Allied foothold on the invasion coast has fallen. Ships have brought back scattered groups of survivors, many without their weapons. The men still missing must be accounted for, and the depots must replace the stores abandoned on the beaches.\n\nAt home, the government faces questions about the planning of the landings and the decision to press on."
+ ger_dday.2.a:0 "Account for the missing and rebuild the formations."
+ ger_dday.2.lead_tt:0 "Lose up to §R1,600§! infantry equipment and §R100§! support equipment from the national stockpile."
+ ger_dday.2.can_tt:0 "Lose up to §R500§! infantry equipment and §R35§! support equipment from the national stockpile."
+ ger_dday.2.other_tt:0 "Lose up to §R300§! infantry equipment and §R20§! support equipment from the national stockpile."
