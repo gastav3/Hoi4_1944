@@ -64,7 +64,7 @@ country_event = {
 				owner = GER
 				prioritize_location = 11564
 				allow_spawning_on_enemy_provs = no
-				division = "name = \"24. Waffen-Gebirgs-Division der SS 'KarstjÃ¤ger'\" division_template = \"Gebirgs-Division\" start_experience_factor = 0.05 start_manpower_factor = 0.10 start_equipment_factor = 0.002"
+				division = "name = \"24. Waffen-Gebirgs-Division der SS 'Karstjäger'\" division_template = \"Gebirgs-Division\" start_experience_factor = 0.05 start_manpower_factor = 0.10 start_equipment_factor = 0.002"
 			}
 		}
 		if = {
