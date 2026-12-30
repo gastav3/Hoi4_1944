@@ -704,7 +704,8 @@ GER_MEC_01 = {
 		933 = { "Fallschirm-Panzergrenadier-Division 2 Hermann Göring" }
 		936 = { "Führer-Begleit-Division" }
 		935 = { "Führer-Grenadier-Division" }
-		934 = { "Panzer-Grenadier-Division Kurmark" }
+
+		# Reserved for the 1944 reinforcement schedule (934)
 		
 		# put all divisions titled "Panzergrenadier" in this list to avoid confusion, even though some (GD, Brandenburg, etc) were full Panzer Divisions in organization.
 		
@@ -1068,14 +1069,18 @@ GER_Arm_01 =
 		26 = { "%d. Panzer-Division" }
 		27 = { "%d. Panzer-Division" }
 		693 = { "Fallschirm-Pz-Div. 'Hermann Göring'" }
-		130 = { "Panzer-Lehr-Division" }
-		116 = { "%d. Panzer-Division" }
+
+		# Reserved for the 1944 reinforcement schedule (130)
+
+		# Reserved for the 1944 reinforcement schedule (116)
 		60 = { "Panzer-Division 'Feldherrnhalle 1'" }
 		232 = { "%d. Panzer-Division" }
 		85 = { "Panzer-Division 'Holstein'" }
-		88 = { "Panzer-Division 'Müncheberg'" }
+
+		# Reserved for the 1944 reinforcement schedule (88)
 		61 = { "Panzer-Division 'Feldherrnhalle 2'" }
-		233 = { "Panzer-Division 'Clausewitz'" }
+
+		# Reserved for the 1944 reinforcement schedule (233)
 	
 		# deleted Panzer-Division 'Kurmark' because it is actually just an erroneous name for PzG Div Kurmark in some postwar literature
 		# deleted Panzer-Division 'Kempf' as it was a temporary adhoc grouping of army tanks and SS infantry for the Polish campaign, which was quickly broken up after and absorbed by 10. Panzer-Division
