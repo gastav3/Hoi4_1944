@@ -663,7 +663,8 @@ units = {
 
 	division= {	
 
-		location = 80 #Finland
+		division_name = { is_name_ordered = yes name_order = 6 }
+		location = 80 # Nord, Finnish front
 		division_template = "SS-Regiment"
 		force_equipment_variants = { infantry_equipment_2 = { owner = "GER" } }
 		#force_equipment_variants = { artillery_equipment_2 = { owner = "GER" } }
@@ -675,7 +676,8 @@ units = {
 
 	division= {	
 
-		location = 11080 #Leningrad
+		division_name = { is_name_ordered = yes name_order = 4 }
+		location = 11080 # Polizei detachment, Pskov sector
 		division_template = "SS-Regiment"
 		force_equipment_variants = { infantry_equipment_2 = { owner = "GER" } }
 	#	force_equipment_variants = { artillery_equipment_2 = { owner = "GER" } }
@@ -687,7 +689,8 @@ units = {
 
 	division= {	
 
-		location = 516 #brussels
+		division_name = { is_name_ordered = yes name_order = 7 }
+		location = 6983 # Prinz Eugen, Bosnia
 		division_template = "SS-Regiment"
 		force_equipment_variants = { infantry_equipment_2 = { owner = "GER" } }
 		#force_equipment_variants = { artillery_equipment_2 = { owner = "GER" } }
@@ -699,7 +702,8 @@ units = {
 
 	division= {	
 
-		location = 692 #munich
+		division_name = { is_name_ordered = yes name_order = 8 }
+		location = 11577 # 8th Cavalry, Croatian staging area
 		division_template = "SS-Regiment"
 		force_equipment_variants = { infantry_equipment_2 = { owner = "GER" } }
 		#force_equipment_variants = { artillery_equipment_2 = { owner = "GER" } }

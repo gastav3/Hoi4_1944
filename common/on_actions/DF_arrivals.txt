@@ -1,0 +1,45 @@
+on_actions = {
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = { DF_arrival_campaign = yes }
+				if = {
+					limit = { DF_can_form_22 = yes }
+					country_event = { id = df_arrival.22 }
+				}
+				if = {
+					limit = { DF_can_form_21 = yes }
+					country_event = { id = df_arrival.21 }
+				}
+				if = {
+					limit = { DF_can_form_24 = yes }
+					country_event = { id = df_arrival.24 }
+				}
+				if = {
+					limit = {
+						date > 1944.11.1
+						has_country_flag = DF_hun_transfer_paid
+						NOT = { has_country_flag = DF_window_25 }
+					}
+					set_country_flag = DF_window_25
+				}
+				if = {
+					limit = { DF_can_form_25 = yes }
+					country_event = { id = df_arrival.25 }
+				}
+				if = {
+					limit = {
+						date > 1944.11.30
+						has_country_flag = { flag = DF_formed_25 days > 27 }
+						NOT = { has_country_flag = DF_window_26 }
+					}
+					set_country_flag = DF_window_26
+				}
+				if = {
+					limit = { DF_can_form_26 = yes }
+					country_event = { id = df_arrival.26 }
+				}
+			}
+		}
+	}
+}

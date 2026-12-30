@@ -1,0 +1,164 @@
+add_namespace = df_arrival
+
+# Small nonzero gear factor is intentional. Zero gives full equipment on this build.
+# Charge actual deployed personnel (in thousands) and a five-rifle starter allowance.
+
+country_event = {
+	id = df_arrival.22
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { DF_arrival_campaign = yes DF_can_form_22 = yes }
+	immediate = {
+		set_temp_variable = { df_before = num_divisions }
+		set_temp_variable = { df_charge = deployed_army_manpower_k }
+		974 = {
+			create_unit = {
+				owner = GER
+				prioritize_location = 11610
+				allow_spawning_on_enemy_provs = no
+				division = "name = \"22. SS-Kavallerie-Division 'Maria Theresia'\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.05 start_manpower_factor = 0.10 start_equipment_factor = 0.002"
+			}
+		}
+		if = {
+			limit = { check_variable = { num_divisions > df_before } }
+			set_country_flag = DF_formed_22
+			DF_charge_cadre = yes
+		}
+	}
+}
+
+country_event = {
+	id = df_arrival.21
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { DF_arrival_campaign = yes DF_can_form_21 = yes }
+	immediate = {
+		set_temp_variable = { df_before = num_divisions }
+		set_temp_variable = { df_charge = deployed_army_manpower_k }
+		802 = {
+			create_unit = {
+				owner = GER
+				prioritize_location = 9849
+				allow_spawning_on_enemy_provs = no
+				division = "name = \"21. Waffen-Gebirgs-Division der SS 'Skanderbeg'\" division_template = \"Gebirgs-Division\" start_experience_factor = 0.05 start_manpower_factor = 0.10 start_equipment_factor = 0.002"
+			}
+		}
+		if = {
+			limit = { check_variable = { num_divisions > df_before } }
+			set_country_flag = DF_formed_21
+			DF_charge_cadre = yes
+		}
+	}
+}
+
+country_event = {
+	id = df_arrival.24
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { DF_arrival_campaign = yes DF_can_form_24 = yes }
+	immediate = {
+		set_temp_variable = { df_before = num_divisions }
+		set_temp_variable = { df_charge = deployed_army_manpower_k }
+		852 = {
+			create_unit = {
+				owner = GER
+				prioritize_location = 11564
+				allow_spawning_on_enemy_provs = no
+				division = "name = \"24. Waffen-Gebirgs-Division der SS 'KarstjÃ¤ger'\" division_template = \"Gebirgs-Division\" start_experience_factor = 0.05 start_manpower_factor = 0.10 start_equipment_factor = 0.002"
+			}
+		}
+		if = {
+			limit = { check_variable = { num_divisions > df_before } }
+			set_country_flag = DF_formed_24
+			DF_charge_cadre = yes
+		}
+	}
+}
+
+country_event = {
+	id = df_arrival.25
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { DF_arrival_campaign = yes DF_can_form_25 = yes }
+	immediate = {
+		set_temp_variable = { df_before = num_divisions }
+		set_temp_variable = { df_charge = deployed_army_manpower_k }
+		66 = {
+			if = {
+				limit = { GER = { has_country_flag = { flag = DF_hun_transfer_paid value > 5000 } } }
+				create_unit = {
+					owner = GER
+					prioritize_location = 552
+					allow_spawning_on_enemy_provs = no
+					division = "name = \"25. Waffen-Grenadier-Division der SS 'Hunyadi'\" division_template = \"Infanterie-Division\" start_experience_factor = 0.05 start_manpower_factor = 0.08 start_equipment_factor = 0.002"
+				}
+			}
+			else_if = {
+				limit = { GER = { has_country_flag = { flag = DF_hun_transfer_paid value > 2500 } } }
+				create_unit = {
+					owner = GER
+					prioritize_location = 552
+					allow_spawning_on_enemy_provs = no
+					division = "name = \"25. Waffen-Grenadier-Division der SS 'Hunyadi'\" division_template = \"Infanterie-Division\" start_experience_factor = 0.05 start_manpower_factor = 0.06 start_equipment_factor = 0.002"
+				}
+			}
+			else = {
+				create_unit = {
+					owner = GER
+					prioritize_location = 552
+					allow_spawning_on_enemy_provs = no
+					division = "name = \"25. Waffen-Grenadier-Division der SS 'Hunyadi'\" division_template = \"Infanterie-Division\" start_experience_factor = 0.05 start_manpower_factor = 0.03 start_equipment_factor = 0.002"
+				}
+			}
+		}
+		if = {
+			limit = { check_variable = { num_divisions > df_before } }
+			set_country_flag = DF_formed_25
+			DF_charge_cadre = yes
+		}
+	}
+}
+
+country_event = {
+	id = df_arrival.26
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { DF_arrival_campaign = yes DF_can_form_26 = yes }
+	immediate = {
+		set_temp_variable = { df_before = num_divisions }
+		set_temp_variable = { df_charge = deployed_army_manpower_k }
+		66 = {
+			if = {
+				limit = { GER = { has_country_flag = { flag = DF_hun_transfer_paid value > 5000 } } }
+				create_unit = {
+					owner = GER
+					prioritize_location = 9570
+					allow_spawning_on_enemy_provs = no
+					division = "name = \"26. Waffen-Grenadier-Division der SS 'Hungaria'\" division_template = \"Infanterie-Division\" start_experience_factor = 0.05 start_manpower_factor = 0.08 start_equipment_factor = 0.002"
+				}
+			}
+			else_if = {
+				limit = { GER = { has_country_flag = { flag = DF_hun_transfer_paid value > 2500 } } }
+				create_unit = {
+					owner = GER
+					prioritize_location = 9570
+					allow_spawning_on_enemy_provs = no
+					division = "name = \"26. Waffen-Grenadier-Division der SS 'Hungaria'\" division_template = \"Infanterie-Division\" start_experience_factor = 0.05 start_manpower_factor = 0.06 start_equipment_factor = 0.002"
+				}
+			}
+			else = {
+				create_unit = {
+					owner = GER
+					prioritize_location = 9570
+					allow_spawning_on_enemy_provs = no
+					division = "name = \"26. Waffen-Grenadier-Division der SS 'Hungaria'\" division_template = \"Infanterie-Division\" start_experience_factor = 0.05 start_manpower_factor = 0.03 start_equipment_factor = 0.002"
+				}
+			}
+		}
+		if = {
+			limit = { check_variable = { num_divisions > df_before } }
+			set_country_flag = DF_formed_26
+			DF_charge_cadre = yes
+		}
+	}
+}

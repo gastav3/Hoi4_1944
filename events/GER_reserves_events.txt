@@ -37,9 +37,23 @@ country_event = {
 	desc = ger_reserves.3.d
 	picture = GFX_report_event_hungarian_soldiers
 	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = DF_historical_arrivals
+				NOT = { has_country_flag = DF_hun_transfer_processed }
+			}
+			set_country_flag = DF_hun_transfer_processed
+			GER_reserves_hungarian_ss = yes
+		}
+	}
 	option = {
 		name = ger_reserves.3.a
-		GER_reserves_hungarian_ss = yes
+		# Preserve the original timing for earlier saves and bookmarks.
+		if = {
+			limit = { NOT = { has_country_flag = DF_historical_arrivals } }
+			GER_reserves_hungarian_ss = yes
+		}
 	}
 }
 

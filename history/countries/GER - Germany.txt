@@ -3346,6 +3346,7 @@ if = {
 
 		
 	set_country_flag = DF_reinforcement_schedule
+	set_country_flag = DF_historical_arrivals
 	## Added equipment here instead. so the units dont have 100% from start but can still resupply
 	
 	if = {
