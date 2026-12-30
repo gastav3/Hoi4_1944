@@ -21,11 +21,11 @@ country_event = {
 		add_command_power = 25
 		add_timed_idea = { idea = GER_dday_atlantic_wall_holds days = 30 }
 		# Salvage from the beaches is independent of reserve stockpile losses.
-		add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 2500 producer = USA }
-		add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = ENG }
-		add_equipment_to_stockpile = { type = anti_tank_equipment_2 amount = 12 producer = ENG }
-		add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 8 producer = USA }
-		add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 24 producer = USA }
+		add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 3000 producer = USA }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 180 producer = ENG }
+		add_equipment_to_stockpile = { type = anti_tank_equipment_2 amount = 15 producer = ENG }
+		add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 10 producer = USA }
+		add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 30 producer = USA }
 	}
 }
 
