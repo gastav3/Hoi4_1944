@@ -22,35 +22,37 @@ country_event = {
 	}
 	option = {
 		name = df_norden.1.c
-		trigger = {
-			controls_province = 11305
-			OR = {
-				OR = { controls_province = 6287 any_allied_country = { controls_province = 6287 } }
-				OR = { controls_province = 6115 any_allied_country = { controls_province = 6115 } }
-			}
-		}
+		trigger = { controls_province = 11305 }
 		add_political_power = -10
 		custom_effect_tooltip = df_norden.print_tt
 		hidden_effect = {
-			set_country_flag = { flag = DF_norden_printing days = 182 }
-			country_event = { id = df_norden.2 days = 30 }
-			country_event = { id = df_norden.2 days = 60 }
-			country_event = { id = df_norden.2 days = 90 }
-			country_event = { id = df_norden.2 days = 120 }
-			country_event = { id = df_norden.2 days = 150 }
-			country_event = { id = df_norden.2 days = 180 }
+			set_country_flag = DF_norden_active
+			country_event = { id = df_norden.4 days = 30 }
 		}
 		ai_chance = { base = 5 }
 	}
 }
 
-# Six independent checks. Do not invoke the existing SS recruitment
-# events, which may create divisions or consume their one-time flags.
+# Convert the first outstanding payment in a v6 save. Clearing the old
+# timed flag prevents the remaining queued events from doubling payments.
 country_event = {
 	id = df_norden.2
 	is_triggered_only = yes
 	hidden = yes
 	trigger = { tag = GER has_country_flag = DF_norden_printing }
+	immediate = {
+		clr_country_flag = DF_norden_printing
+		set_country_flag = DF_norden_active
+		country_event = { id = df_norden.4 }
+	}
+}
+
+# One outstanding tick, independent of Nordic territory or faction membership.
+country_event = {
+	id = df_norden.4
+	is_triggered_only = yes
+	hidden = yes
+	trigger = { tag = GER has_country_flag = DF_norden_active }
 	immediate = {
 		if = {
 			limit = {
@@ -59,10 +61,10 @@ country_event = {
 				has_capitulated = no
 				controls_province = 11305
 			}
-			if = { limit = { OR = { controls_province = 6287 any_allied_country = { controls_province = 6287 } } } add_manpower = 50 }
-			if = { limit = { OR = { controls_province = 6115 any_allied_country = { controls_province = 6115 } } } add_manpower = 50 }
+			add_manpower = 100
+			country_event = { id = df_norden.4 days = 30 }
 		}
-		else = { clr_country_flag = DF_norden_printing }
+		else = { clr_country_flag = DF_norden_active }
 	}
 }
 
