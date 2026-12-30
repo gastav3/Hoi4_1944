@@ -1,0 +1,1 @@
+DF_reduced_garrison = { army_defence_factor = -0.05 }
