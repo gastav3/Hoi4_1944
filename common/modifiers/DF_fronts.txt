@@ -1,0 +1,10 @@
+DF_arnhem_reserves = {
+	army_defence_factor = 0.15
+}
+DF_arnhem_bridges = {
+	max_dig_in_factor = 0.20
+}
+DF_hurtgen_positions = {
+	army_defence_factor = 0.08
+	max_dig_in_factor = 0.15
+}
