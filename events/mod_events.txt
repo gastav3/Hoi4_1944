@@ -775,6 +775,7 @@ country_event = {
 			GER = { remove_resource_rights = 46 } 
 			
 			SOV = { add_to_faction = ROM }
+			GER = { set_country_flag = { flag = DF_oil_window days = 30 } }
 			
 
 		#ROM = {

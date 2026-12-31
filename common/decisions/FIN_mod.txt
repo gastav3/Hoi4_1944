@@ -1,6 +1,7 @@
 war_measures = {
 
 	FIN_surrender_soviet = {
+		# Tali buys a week only if talks have not started and the line still holds.
 
 		icon = generic_prepare_civil_war
 
@@ -10,6 +11,7 @@ war_measures = {
 			}
 
 		available = {
+			OR = { NOT = { has_country_flag = DF_tali_respite } surrender_progress > 0.2 NOT = { DF_tali_line = yes } }
 
 			has_war_with = SOV
 			OR = {

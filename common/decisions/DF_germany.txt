@@ -1,0 +1,51 @@
+war_measures = {
+	GER_df_refinery_reconstruction = {
+		icon = generic_army_support
+		allowed = { tag = GER }
+		visible = { has_completed_focus = GER_geilenbergprogramm has_war = yes }
+		available = {
+			has_capitulated = no
+			any_controlled_state = {
+				is_core_of = GER
+				synthetic_refinery > 0
+				NOT = { non_damaged_building_level = { building = synthetic_refinery level > 0 } }
+			}
+		}
+		cost = 10
+		days_remove = 30
+		days_re_enable = 60
+		modifier = { repair_speed_synthetic_refinery_factor = 0.25 }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_political_power < 50 }
+		}
+	}
+	GER_df_local_auxiliary_police = {
+		icon = generic_army_support
+		allowed = { tag = GER }
+		visible = { has_completed_focus = GER_df_rear_area_security }
+		available = {
+			has_capitulated = no
+			any_controlled_state = {
+				NOT = { is_core_of = GER }
+				has_resistance = yes
+			}
+		}
+		cost = 25
+		days_remove = 120
+		days_re_enable = 90
+		modifier = {
+			required_garrison_factor = -0.10
+			resistance_damage_to_garrison = -0.10
+			resistance_growth = -0.05
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_political_power < 50 }
+			modifier = {
+				factor = 0
+				NOT = { any_controlled_state = { NOT = { is_core_of = GER } resistance > 15 } }
+			}
+		}
+	}
+}

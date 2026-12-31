@@ -1,0 +1,138 @@
+add_namespace = df_allies
+
+country_event = {
+    id = df_allies.1
+    title = df_allies.1.t
+    desc = df_allies.1.d
+    picture = GFX_report_event_generic_truck
+    is_triggered_only = yes
+    immediate = {
+        add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 3000 producer = SWE }
+        add_equipment_to_stockpile = { type = support_equipment_1 amount = 750 producer = SWE }
+        add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 50 producer = SWE }
+        add_equipment_to_stockpile = { type = train_equipment_1 amount = 2 producer = SWE }
+        add_timed_idea = { idea = DF_trade_credits days = 180 }
+    }
+    option = { name = df_allies.1.a }
+}
+country_event = {
+    id = df_allies.2
+    title = df_allies.2.t
+    desc = df_allies.2.d
+    picture = GFX_report_event_finnish_soldiers_snow
+    is_triggered_only = yes
+    trigger = { DF_finnish_front = yes }
+    option = { name = df_allies.2.a }
+}
+
+country_event = {
+    id = df_allies.3
+    title = df_allies.3.t
+    desc = df_allies.3.d
+    picture = GFX_report_event_generic_truck
+    is_triggered_only = yes
+    trigger = { tag = ITA NOT = { has_country_flag = DF_returned_3 } }
+    immediate = {
+        set_temp_variable = { df_before = num_divisions }
+        set_temp_variable = { df_charge = deployed_army_manpower_k }
+        159 = {
+            create_unit = {
+                owner = ITA
+                prioritize_location = 3780
+                allow_spawning_on_enemy_provs = no
+                division = "name = \"4a Divisione Alpina 'Monterosa'\" division_template = \"Divisione Alpina\" start_experience_factor = 0.25 start_manpower_factor = 0.15 start_equipment_factor = 0.002"
+            }
+        }
+        set_country_flag = { flag = DF_rsi_train days = 7 }
+        if = {
+            limit = { check_variable = { num_divisions > df_before } }
+            set_country_flag = DF_returned_3
+            DF_charge_cadre = yes
+        }
+    }
+    option = { name = df_allies.return }
+}
+
+country_event = {
+    id = df_allies.4
+    title = df_allies.4.t
+    desc = df_allies.4.d
+    picture = GFX_report_event_generic_truck
+    is_triggered_only = yes
+    trigger = { tag = ITA NOT = { has_country_flag = DF_returned_4 } }
+    immediate = {
+        set_temp_variable = { df_before = num_divisions }
+        set_temp_variable = { df_charge = deployed_army_manpower_k }
+        159 = {
+            create_unit = {
+                owner = ITA
+                prioritize_location = 3780
+                allow_spawning_on_enemy_provs = no
+                division = "name = \"3a Divisione Fanteria di Marina 'San Marco'\" division_template = \"Divisione di Fanteria\" start_experience_factor = 0.25 start_manpower_factor = 0.15 start_equipment_factor = 0.002"
+            }
+        }
+        set_country_flag = { flag = DF_rsi_train days = 7 }
+        if = {
+            limit = { check_variable = { num_divisions > df_before } }
+            set_country_flag = DF_returned_4
+            DF_charge_cadre = yes
+        }
+    }
+    option = { name = df_allies.return }
+}
+
+country_event = {
+    id = df_allies.5
+    title = df_allies.5.t
+    desc = df_allies.5.d
+    picture = GFX_report_event_generic_truck
+    is_triggered_only = yes
+    trigger = { tag = ITA NOT = { has_country_flag = DF_returned_5 } }
+    immediate = {
+        set_temp_variable = { df_before = num_divisions }
+        set_temp_variable = { df_charge = deployed_army_manpower_k }
+        159 = {
+            create_unit = {
+                owner = ITA
+                prioritize_location = 3780
+                allow_spawning_on_enemy_provs = no
+                division = "name = \"2a Divisione Granatieri 'Littorio'\" division_template = \"Divisione di Fanteria\" start_experience_factor = 0.25 start_manpower_factor = 0.15 start_equipment_factor = 0.002"
+            }
+        }
+        set_country_flag = { flag = DF_rsi_train days = 7 }
+        if = {
+            limit = { check_variable = { num_divisions > df_before } }
+            set_country_flag = DF_returned_5
+            DF_charge_cadre = yes
+        }
+    }
+    option = { name = df_allies.return }
+}
+
+country_event = {
+    id = df_allies.6
+    title = df_allies.6.t
+    desc = df_allies.6.d
+    picture = GFX_report_event_generic_truck
+    is_triggered_only = yes
+    trigger = { tag = ITA NOT = { has_country_flag = DF_returned_6 } }
+    immediate = {
+        set_temp_variable = { df_before = num_divisions }
+        set_temp_variable = { df_charge = deployed_army_manpower_k }
+        159 = {
+            create_unit = {
+                owner = ITA
+                prioritize_location = 3780
+                allow_spawning_on_enemy_provs = no
+                division = "name = \"1a Divisione Bersaglieri 'Italia'\" division_template = \"Divisione di Fanteria\" start_experience_factor = 0.25 start_manpower_factor = 0.15 start_equipment_factor = 0.002"
+            }
+        }
+        set_country_flag = { flag = DF_rsi_train days = 7 }
+        if = {
+            limit = { check_variable = { num_divisions > df_before } }
+            set_country_flag = DF_returned_6
+            DF_charge_cadre = yes
+        }
+    }
+    option = { name = df_allies.return }
+}

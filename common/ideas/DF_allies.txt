@@ -1,0 +1,16 @@
+ideas = {
+    country = {
+        DF_oil_shortfall = {
+            picture = generic_stockpile_fuel
+            modifier = { fuel_gain_factor = -0.05 }
+        }
+        DF_trade_credits = {
+            picture = hol_liberation
+            modifier = { consumer_goods_factor = -0.10 }
+        }
+        DF_tali_recovery = {
+            picture = ast_abandon_the_westminster_system_fascism
+            modifier = { army_morale_factor = 0.05 }
+        }
+    }
+}

@@ -1,0 +1,67 @@
+on_actions = {
+    on_daily_FIN = {
+        effect = {
+            if = {
+                limit = {
+                    date > 1944.6.8 date < 1944.9.20
+                    NOT = { has_country_flag = DF_bothnia_received }
+                    DF_finnish_front = yes
+                    is_subject = no
+                    country_exists = SWE
+                    SWE = { has_war = no has_capitulated = no is_subject = no }
+                    OR = { controls_province = 3122 controls_province = 3083 controls_province = 158 }
+                }
+                set_country_flag = DF_bothnia_received
+                country_event = { id = df_allies.1 }
+            }
+        }
+    }
+    on_daily_ITA = {
+        effect = {
+            if = {
+                limit = {
+                    date > 1944.7.19 date < 1945.3.1
+                    GER = { DF_rsi_partner = yes }
+                    159 = { is_fully_controlled_by = ITA }
+                    controls_province = 3780
+                    has_manpower > 4999
+                    DF_has_starter_rifles = yes
+                    NOT = { has_country_flag = DF_rsi_train }
+                }
+                if = {
+                    limit = {
+                        date > 1944.7.19
+                        NOT = { has_country_flag = DF_returned_3 }
+                        has_template = "Divisione Alpina"
+                    }
+                    country_event = { id = df_allies.3 }
+                }
+                else_if = {
+                    limit = {
+                        date > 1944.7.30
+                        NOT = { has_country_flag = DF_returned_4 }
+                        has_template = "Divisione di Fanteria"
+                    }
+                    country_event = { id = df_allies.4 }
+                }
+                else_if = {
+                    limit = {
+                        date > 1944.10.31
+                        NOT = { has_country_flag = DF_returned_5 }
+                        has_template = "Divisione di Fanteria"
+                    }
+                    country_event = { id = df_allies.5 }
+                }
+                else_if = {
+                    limit = {
+                        date > 1944.11.30
+                        NOT = { has_country_flag = DF_returned_6 }
+                        has_template = "Divisione di Fanteria"
+                    }
+                    country_event = { id = df_allies.6 }
+                }
+
+            }
+        }
+    }
+}

@@ -1,0 +1,27 @@
+DF_plo_repair = {
+    icon = GFX_modifiers_sabotaged_resource
+    enable = { ROM = { controls_province = 3663 has_decision = DF_smoke } }
+    state_repair_speed_infrastructure_factor = 0.10
+    state_repair_speed_synthetic_refinery_factor = 0.10
+    state_repair_speed_industrial_complex_factor = 0.10
+    state_repair_speed_arms_factory_factor = 0.10
+}
+DF_plo_damage = {
+    icon = GFX_modifiers_sabotaged_resource
+    enable = { always = yes }
+    state_resources_factor = -0.25
+}
+
+DF_winter_GER = {
+    icon = GFX_modifiers_generic_military_plans
+    enable = { GER = { DF_rsi_partner = yes } }
+    army_attack_factor = 0.125
+    local_org_regain = 0.05
+}
+
+DF_winter_ITA = {
+    icon = GFX_modifiers_generic_military_plans
+    enable = { GER = { DF_rsi_partner = yes } }
+    army_attack_factor = 0.125
+    local_org_regain = 0.05
+}

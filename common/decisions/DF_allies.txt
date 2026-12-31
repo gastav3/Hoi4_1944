@@ -1,0 +1,216 @@
+war_measures = {
+    DF_smoke = {
+        icon = generic_army_support
+        allowed = { tag = ROM }
+        visible = { has_war = yes controls_province = 3663 controls_state = 46 }
+        available = { 46 = { days_since_last_strategic_bombing < 15 } }
+        cost = 10
+        days_remove = 45
+        days_re_enable = 30
+        modifier = { industry_air_damage_factor = -0.20 }
+        complete_effect = {
+            46 = { add_dynamic_modifier = { modifier = DF_plo_repair scope = ROM days = 45 } }
+        }
+        cancel_trigger = {
+            OR = { has_war = no has_capitulated = yes NOT = { controls_province = 3663 } NOT = { controls_state = 46 } }
+        }
+        ai_will_do = { factor = 4 }
+    }
+    DF_oil_fields = {
+        icon = generic_army_support
+        allowed = { tag = GER }
+        activation = { has_country_flag = DF_oil_window DF_oil_war = yes }
+        available = { DF_oil_secure = yes }
+        selectable_mission = no
+        fire_only_once = yes
+        days_mission_timeout = 14
+        is_good = no
+        cancel_trigger = { NOT = { DF_oil_war = yes } }
+        complete_effect = { custom_effect_tooltip = DF_oil_saved_tt }
+        timeout_effect = {
+            if = {
+                limit = { DF_oil_war = yes NOT = { DF_oil_secure = yes } }
+                add_timed_idea = { idea = DF_oil_shortfall days = 14 }
+                if = {
+                    limit = { 46 = { NOT = { has_dynamic_modifier = { modifier = ROM_blown_up_oil_fields } } } }
+                    46 = { add_dynamic_modifier = { modifier = DF_plo_damage days = 30 } }
+                }
+            }
+        }
+    }
+    DF_tali = {
+        icon = generic_army_support
+        allowed = { tag = FIN }
+        activation = {
+            date > 1944.5.31 date < 1944.9.20
+            DF_finnish_front = yes DF_tali_line = yes
+            SOV = { controls_province = 9206 }
+        }
+        available = { NOT = { DF_tali_line = yes } }
+        selectable_mission = no
+        is_good = yes
+        fire_only_once = yes
+        days_mission_timeout = 14
+        cancel_trigger = { NOT = { DF_finnish_front = yes } }
+        complete_effect = { custom_effect_tooltip = DF_line_lost_tt }
+        timeout_effect = {
+            if = {
+                limit = { DF_tali_line = yes DF_finnish_front = yes }
+                add_war_support = 0.05
+                army_experience = 10
+                add_timed_idea = { idea = DF_tali_recovery days = 30 }
+                set_country_flag = { flag = DF_tali_respite days = 7 }
+                country_event = { id = df_allies.2 hours = 1 }
+            }
+        }
+    }
+    DF_gothic = {
+        icon = generic_army_support
+        allowed = { tag = GER }
+        visible = {
+            DF_rsi_partner = yes
+            any_enemy_country = { OR = { controls_province = 9904 divisions_in_state = { state = 2 size > 0 } } }
+        }
+        available = { DF_gothic_passes = yes }
+        cost = 25
+        days_remove = 30
+        fire_only_once = yes
+        cancel_trigger = { OR = { NOT = { DF_rsi_partner = yes } NOT = { DF_gothic_passes = yes } } }
+        remove_effect = {
+            if = {
+                limit = { DF_gothic_passes = yes DF_rsi_partner = yes }
+                161 = {
+                    add_building_construction = { type = bunker level = 1 province = 6985 instant_build = yes }
+                    add_building_construction = { type = bunker level = 1 province = 3976 instant_build = yes }
+                }
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    DF_winter = {
+        icon = generic_army_support
+        allowed = { tag = GER }
+        visible = { date > 1944.11.30 date < 1945.3.1 DF_rsi_partner = yes }
+        available = {
+            command_power > 9.999
+            OR = {
+                DF_sector_158 = yes
+                DF_sector_159 = yes
+                DF_sector_160 = yes
+                DF_sector_161 = yes
+                DF_sector_162 = yes
+                DF_sector_2 = yes
+                DF_sector_157 = yes
+
+            }
+        }
+        cost = 0
+        fire_only_once = yes
+        days_remove = 14
+        complete_effect = {
+            add_command_power = -10
+            custom_effect_tooltip = DF_winter_tt
+            hidden_effect = {
+                if = {
+                    limit = { DF_sector_158 = yes }
+                    158 = {
+                        add_dynamic_modifier = { modifier = DF_winter_GER scope = GER days = 14 }
+                        add_dynamic_modifier = { modifier = DF_winter_ITA scope = ITA days = 14 }
+                    }
+                    if = {
+                        limit = { any_enemy_country = { controls_province = 6780 } }
+                        set_country_flag = DF_target_158
+                    }
+                }
+                if = {
+                    limit = { DF_sector_159 = yes }
+                    159 = {
+                        add_dynamic_modifier = { modifier = DF_winter_GER scope = GER days = 14 }
+                        add_dynamic_modifier = { modifier = DF_winter_ITA scope = ITA days = 14 }
+                    }
+                    if = {
+                        limit = { any_enemy_country = { controls_province = 3780 } }
+                        set_country_flag = DF_target_159
+                    }
+                }
+                if = {
+                    limit = { DF_sector_160 = yes }
+                    160 = {
+                        add_dynamic_modifier = { modifier = DF_winter_GER scope = GER days = 14 }
+                        add_dynamic_modifier = { modifier = DF_winter_ITA scope = ITA days = 14 }
+                    }
+                    if = {
+                        limit = { any_enemy_country = { controls_province = 11584 } }
+                        set_country_flag = DF_target_160
+                    }
+                }
+                if = {
+                    limit = { DF_sector_161 = yes }
+                    161 = {
+                        add_dynamic_modifier = { modifier = DF_winter_GER scope = GER days = 14 }
+                        add_dynamic_modifier = { modifier = DF_winter_ITA scope = ITA days = 14 }
+                    }
+                    if = {
+                        limit = { any_enemy_country = { controls_province = 6606 } }
+                        set_country_flag = DF_target_161
+                    }
+                }
+                if = {
+                    limit = { DF_sector_162 = yes }
+                    162 = {
+                        add_dynamic_modifier = { modifier = DF_winter_GER scope = GER days = 14 }
+                        add_dynamic_modifier = { modifier = DF_winter_ITA scope = ITA days = 14 }
+                    }
+                    if = {
+                        limit = { any_enemy_country = { controls_province = 9907 } }
+                        set_country_flag = DF_target_162
+                    }
+                }
+                if = {
+                    limit = { DF_sector_2 = yes }
+                    2 = {
+                        add_dynamic_modifier = { modifier = DF_winter_GER scope = GER days = 14 }
+                        add_dynamic_modifier = { modifier = DF_winter_ITA scope = ITA days = 14 }
+                    }
+                    if = {
+                        limit = { any_enemy_country = { controls_province = 9904 } }
+                        set_country_flag = DF_target_2
+                    }
+                }
+                if = {
+                    limit = { DF_sector_157 = yes }
+                    157 = {
+                        add_dynamic_modifier = { modifier = DF_winter_GER scope = GER days = 14 }
+                        add_dynamic_modifier = { modifier = DF_winter_ITA scope = ITA days = 14 }
+                    }
+                    if = {
+                        limit = { any_enemy_country = { controls_province = 925 } }
+                        set_country_flag = DF_target_157
+                    }
+                }
+
+            }
+        }
+        cancel_trigger = { NOT = { DF_rsi_partner = yes } }
+        remove_effect = {
+            if = {
+                limit = {
+                    DF_rsi_partner = yes
+                    OR = {
+                        AND = { has_country_flag = DF_target_158 OR = { controls_province = 6780 ITA = { controls_province = 6780 } } }
+                        AND = { has_country_flag = DF_target_159 OR = { controls_province = 3780 ITA = { controls_province = 3780 } } }
+                        AND = { has_country_flag = DF_target_160 OR = { controls_province = 11584 ITA = { controls_province = 11584 } } }
+                        AND = { has_country_flag = DF_target_161 OR = { controls_province = 6606 ITA = { controls_province = 6606 } } }
+                        AND = { has_country_flag = DF_target_162 OR = { controls_province = 9907 ITA = { controls_province = 9907 } } }
+                        AND = { has_country_flag = DF_target_2 OR = { controls_province = 9904 ITA = { controls_province = 9904 } } }
+                        AND = { has_country_flag = DF_target_157 OR = { controls_province = 925 ITA = { controls_province = 925 } } }
+
+                    }
+                }
+                army_experience = 5
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+}
