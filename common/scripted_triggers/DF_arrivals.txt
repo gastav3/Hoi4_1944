@@ -1,11 +1,6 @@
-# Prefer older stock, but allow a player who has used it all to receive cadres.
+# Use the same rifle pool for eligibility and payment, including mixed models.
 DF_has_starter_rifles = {
-	OR = {
-		has_equipment = { infantry_equipment_0 > 4 }
-		has_equipment = { infantry_equipment_1 > 4 }
-		has_equipment = { infantry_equipment_2 > 4 }
-		has_equipment = { infantry_equipment_3 > 4 }
-	}
+	has_equipment = { infantry_equipment > 4 }
 }
 
 # Shared by the daily dispatcher and each hidden event.

@@ -4,20 +4,6 @@ DF_charge_cadre = {
 	subtract_from_temp_variable = { df_charge = deployed_army_manpower_k }
 	multiply_temp_variable = { df_charge = 1000 }
 	add_manpower = df_charge
-	if = {
-		limit = { has_equipment = { infantry_equipment_0 > 4 } }
-		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = -5 }
-	}
-	else_if = {
-		limit = { has_equipment = { infantry_equipment_1 > 4 } }
-		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = -5 }
-	}
-	else_if = {
-		limit = { has_equipment = { infantry_equipment_2 > 4 } }
-		add_equipment_to_stockpile = { type = infantry_equipment_2 amount = -5 }
-	}
-	else_if = {
-		limit = { has_equipment = { infantry_equipment_3 > 4 } }
-		add_equipment_to_stockpile = { type = infantry_equipment_3 amount = -5 }
-	}
+	# A model-specific debit can silently fail when only another model is stocked.
+	add_equipment_to_stockpile = { type = infantry_equipment amount = -5 }
 }
