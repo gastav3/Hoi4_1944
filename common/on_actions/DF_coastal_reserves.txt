@@ -1,0 +1,29 @@
+# Clear the penalty from captured provinces at the next daily check.
+on_actions = {
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = { has_country_flag = DF_coastal_thinned }
+				if = { limit = { NOT = { controls_province = 485 } } 15 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 485 } } } }
+				if = { limit = { NOT = { controls_province = 3579 } } 15 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 3579 } } } }
+				if = { limit = { NOT = { controls_province = 6449 } } 15 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 6449 } } } }
+				if = { limit = { NOT = { controls_province = 6599 } } 15 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 6599 } } } }
+				if = { limit = { NOT = { controls_province = 9434 } } 15 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 9434 } } } }
+				if = { limit = { NOT = { controls_province = 9550 } } 15 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 9550 } } } }
+				if = { limit = { NOT = { controls_province = 11535 } } 15 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 11535 } } } }
+				if = { limit = { NOT = { controls_province = 542 } } 14 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 542 } } } }
+				if = { limit = { NOT = { controls_province = 3552 } } 14 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 3552 } } } }
+				if = { limit = { NOT = { controls_province = 6536 } } 14 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 6536 } } } }
+				if = { limit = { NOT = { controls_province = 6572 } } 14 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 6572 } } } }
+				if = { limit = { NOT = { controls_province = 9510 } } 14 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 9510 } } } }
+				if = { limit = { NOT = { controls_province = 9525 } } 14 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 9525 } } } }
+				if = { limit = { NOT = { controls_province = 11508 } } 14 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 11508 } } } }
+				if = { limit = { NOT = { controls_province = 575 } } 29 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 575 } } } }
+				if = { limit = { NOT = { controls_province = 9500 } } 29 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 9500 } } } }
+				if = { limit = { NOT = { controls_province = 11548 } } 29 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 11548 } } } }
+				if = { limit = { NOT = { controls_province = 6446 } } 6 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 6446 } } } }
+				if = { limit = { NOT = { controls_province = 6560 } } 6 = { remove_province_modifier = { static_modifiers = { DF_reduced_garrison } province = { id = 6560 } } } }
+			}
+		}
+	}
+}

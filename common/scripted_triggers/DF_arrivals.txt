@@ -1,0 +1,91 @@
+# Use the same rifle pool for eligibility and payment, including mixed models.
+DF_has_starter_rifles = {
+	has_equipment = { infantry_equipment > 4 }
+}
+
+# Shared by the daily dispatcher and each hidden event.
+DF_arrival_campaign = {
+	tag = GER
+	has_country_flag = DF_historical_arrivals
+	has_war = yes
+	has_capitulated = no
+	date < 1945.5.1
+}
+
+DF_hungarian_partner = {
+	country_exists = HUN
+	has_war_together_with = HUN
+	HUN = { OR = { is_in_faction_with = GER is_subject_of = GER } }
+}
+
+DF_hungarian_cadres = {
+	DF_hungarian_partner = yes
+	has_war_with = SOV
+	has_global_flag = { flag = arrow_cross_insurgency_happened days > 29 }
+	has_country_flag = DF_hun_transfer_paid
+	66 = { is_fully_controlled_by = GER }
+}
+
+DF_albanian_partner = {
+	country_exists = ALB
+	has_war_together_with = ALB
+	ALB = { OR = { is_in_faction_with = GER is_subject_of = GER } }
+}
+
+DF_can_form_22 = {
+	NOT = { has_country_flag = DF_formed_22 }
+	date > 1944.4.28
+	date < 1944.6.28
+	has_template = "Kavallerie-Brigade"
+	has_manpower > 3999
+	DF_has_starter_rifles = yes
+	DF_hungarian_partner = yes
+	974 = { OR = { is_fully_controlled_by = GER is_fully_controlled_by = HUN } }
+}
+
+DF_can_form_21 = {
+	NOT = { has_country_flag = DF_formed_21 }
+	date > 1944.4.30
+	date < 1944.6.30
+	has_template = "Gebirgs-Division"
+	has_manpower > 3999
+	DF_has_starter_rifles = yes
+	OR = {
+		802 = { is_fully_controlled_by = GER }
+		AND = {
+			DF_albanian_partner = yes
+			802 = { is_fully_controlled_by = ALB }
+		}
+	}
+}
+
+DF_can_form_24 = {
+	NOT = { has_country_flag = DF_formed_24 }
+	date > 1944.7.31
+	date < 1944.9.30
+	has_template = "Gebirgs-Division"
+	has_manpower > 3999
+	DF_has_starter_rifles = yes
+	852 = { is_fully_controlled_by = GER }
+}
+
+DF_can_form_25 = {
+	NOT = { has_country_flag = DF_formed_25 }
+	date > 1944.11.1
+	has_country_flag = { flag = DF_window_25 days < 60 }
+	has_template = "Infanterie-Division"
+	has_manpower > 3999
+	DF_has_starter_rifles = yes
+	DF_hungarian_cadres = yes
+}
+
+DF_can_form_26 = {
+	NOT = { has_country_flag = DF_formed_26 }
+	date > 1944.11.30
+	has_country_flag = { flag = DF_window_26 days < 60 }
+	has_template = "Infanterie-Division"
+	has_manpower > 3999
+	DF_has_starter_rifles = yes
+	DF_hungarian_cadres = yes
+	has_country_flag = { flag = DF_formed_25 days > 27 }
+}

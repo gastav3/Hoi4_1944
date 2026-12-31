@@ -3,10 +3,10 @@
 #
 #   decision                              category                    from         cost
 #   GER_measures_konr_expand              collaborationist_formation  27 Feb 1945  50 PP (+ rifles and guns, option A)
-#   GER_measures_railway_repair           war_measures                1 Sep 1944   50 PP
-#   GER_measures_student_companies        war_measures                1 Oct 1944   50 PP
-#   GER_measures_weapons_appeal           war_measures                7 Jan 1945   25 PP
-#   GER_measures_weapons_confiscation     war_measures                29 Jan 1945  50 PP (only after the appeal)
+#   GER_measures_railway_repair           war_measures                1 Sep 1944   25 PP
+#   GER_measures_student_companies        war_measures                1 Oct 1944   25 PP
+#   GER_measures_weapons_appeal           war_measures                7 Jan 1945   10 PP
+#   GER_measures_weapons_confiscation     war_measures                29 Jan 1945  25 PP (only after the appeal)
 ###########################
 
 collaborationist_formation = {
@@ -53,7 +53,7 @@ war_measures = {
 		available = {
 			has_war = yes
 		}
-		cost = 50
+		cost = 25
 		fire_only_once = yes
 		days_remove = 90
 		modifier = {
@@ -76,7 +76,7 @@ war_measures = {
 		available = {
 			has_war = yes
 		}
-		cost = 50
+		cost = 25
 		fire_only_once = yes
 		ai_will_do = {
 			factor = 1
@@ -101,7 +101,7 @@ war_measures = {
 		available = {
 			has_war = yes
 		}
-		cost = 25
+		cost = 10
 		fire_only_once = yes
 		ai_will_do = { factor = 1 }
 		complete_effect = {
@@ -124,7 +124,7 @@ war_measures = {
 		available = {
 			has_war = yes
 		}
-		cost = 50
+		cost = 25
 		fire_only_once = yes
 		ai_will_do = { factor = 1 }
 		complete_effect = {

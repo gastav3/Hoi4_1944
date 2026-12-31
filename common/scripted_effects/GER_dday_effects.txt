@@ -1,0 +1,60 @@
+# Debit one model at a time. A negative amount on the archetype can
+# subtract the full amount from EACH model. Never exceed the local stock.
+GER_dday_abandon_stores = {
+	if = {
+		limit = { check_variable = { df_dday_need > 0 } }
+		set_temp_variable = { df_dday_take = num_equipment@infantry_equipment_2 }
+		clamp_temp_variable = { var = df_dday_take min = 0 max = df_dday_need }
+		if = {
+			limit = { check_variable = { df_dday_take > 0 } }
+			subtract_from_temp_variable = { df_dday_need = df_dday_take }
+			multiply_temp_variable = { df_dday_take = -1 }
+			add_equipment_to_stockpile = { type = infantry_equipment_2 amount = df_dday_take }
+		}
+	}
+	if = {
+		limit = { check_variable = { df_dday_need > 0 } }
+		set_temp_variable = { df_dday_take = num_equipment@infantry_equipment_3 }
+		clamp_temp_variable = { var = df_dday_take min = 0 max = df_dday_need }
+		if = {
+			limit = { check_variable = { df_dday_take > 0 } }
+			subtract_from_temp_variable = { df_dday_need = df_dday_take }
+			multiply_temp_variable = { df_dday_take = -1 }
+			add_equipment_to_stockpile = { type = infantry_equipment_3 amount = df_dday_take }
+		}
+	}
+	if = {
+		limit = { check_variable = { df_dday_need > 0 } }
+		set_temp_variable = { df_dday_take = num_equipment@infantry_equipment_1 }
+		clamp_temp_variable = { var = df_dday_take min = 0 max = df_dday_need }
+		if = {
+			limit = { check_variable = { df_dday_take > 0 } }
+			subtract_from_temp_variable = { df_dday_need = df_dday_take }
+			multiply_temp_variable = { df_dday_take = -1 }
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = df_dday_take }
+		}
+	}
+	if = {
+		limit = { check_variable = { df_dday_need > 0 } }
+		set_temp_variable = { df_dday_take = num_equipment@infantry_equipment_0 }
+		clamp_temp_variable = { var = df_dday_take min = 0 max = df_dday_need }
+		if = {
+			limit = { check_variable = { df_dday_take > 0 } }
+			subtract_from_temp_variable = { df_dday_need = df_dday_take }
+			multiply_temp_variable = { df_dday_take = -1 }
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = df_dday_take }
+		}
+	}
+	set_temp_variable = { df_dday_need = df_dday_support }
+	if = {
+		limit = { check_variable = { df_dday_need > 0 } }
+		set_temp_variable = { df_dday_take = num_equipment@support_equipment_1 }
+		clamp_temp_variable = { var = df_dday_take min = 0 max = df_dday_need }
+		if = {
+			limit = { check_variable = { df_dday_take > 0 } }
+			subtract_from_temp_variable = { df_dday_need = df_dday_take }
+			multiply_temp_variable = { df_dday_take = -1 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = df_dday_take }
+		}
+	}
+}

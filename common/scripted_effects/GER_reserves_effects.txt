@@ -24,16 +24,28 @@ GER_reserves_hungarian_ss = {
 		limit = { HUN = { has_manpower > 7499 } }
 		HUN = { add_manpower = -7500 }
 		add_manpower = 7500
+		if = {
+			limit = { has_country_flag = DF_historical_arrivals }
+			set_country_flag = { flag = DF_hun_transfer_paid value = 7500 }
+		}
 	}
 	else_if = {
 		limit = { HUN = { has_manpower > 4999 } }
 		HUN = { add_manpower = -5000 }
 		add_manpower = 5000
+		if = {
+			limit = { has_country_flag = DF_historical_arrivals }
+			set_country_flag = { flag = DF_hun_transfer_paid value = 5000 }
+		}
 	}
 	else_if = {
 		limit = { HUN = { has_manpower > 2499 } }
 		HUN = { add_manpower = -2500 }
 		add_manpower = 2500
+		if = {
+			limit = { has_country_flag = DF_historical_arrivals }
+			set_country_flag = { flag = DF_hun_transfer_paid value = 2500 }
+		}
 	}
 }
 

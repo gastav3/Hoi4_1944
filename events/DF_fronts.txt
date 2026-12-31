@@ -1,0 +1,168 @@
+add_namespace = df_front
+
+country_event = {
+	id = df_front.1
+	title = df_front.1.t
+	desc = df_front.1.d
+	picture = GFX_report_event_generic_panzer_attack
+	is_triggered_only = yes
+	option = {
+		name = df_front.1.a
+		trigger = { has_fuel > 1499 NOT = { command_power < 15 } OR = { controls_province = 9363 any_allied_country = { controls_province = 9363 } } has_war_with = ENG }
+		if = {
+			limit = { OR = { controls_province = 9363 any_allied_country = { controls_province = 9363 } } has_war_with = ENG }
+			add_command_power = -15
+			add_fuel = -1500
+			set_country_flag = { flag = DF_defending_9363 days = 10 }
+			36 = { add_province_modifier = { static_modifiers = { DF_arnhem_reserves } days = 10 province = { id = 9363 } } }
+		}
+		hidden_effect = { country_event = { id = df_front.3 days = 10 } }
+	}
+	option = {
+		name = df_front.1.b
+		if = {
+			limit = { OR = { controls_province = 9363 any_allied_country = { controls_province = 9363 } } has_war_with = ENG }
+			# Local fieldworks
+			set_country_flag = { flag = DF_defending_9363 days = 10 }
+			36 = { add_province_modifier = { static_modifiers = { DF_arnhem_bridges } days = 10 province = { id = 9363 } } }
+		}
+		hidden_effect = { country_event = { id = df_front.3 days = 10 } }
+	}
+}
+
+country_event = {
+	id = df_front.2
+	title = df_front.2.t
+	desc = df_front.2.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+	option = {
+		name = df_front.2.a
+	}
+}
+
+country_event = {
+	id = df_front.3
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_war_with = ENG has_capitulated = no ENG = { has_capitulated = no } }
+	immediate = {
+		if = {
+			limit = { OR = { controls_province = 9363 any_allied_country = { controls_province = 9363 } } }
+			country_event = { id = df_front.4 }
+			ENG = { country_event = { id = df_front.4 } }
+		}
+		else_if = {
+			limit = { any_enemy_country = { OR = { tag = ENG is_in_faction_with = ENG } controls_province = 9363 } }
+			country_event = { id = df_front.5 }
+			ENG = { country_event = { id = df_front.5 } }
+		}
+	}
+}
+
+country_event = {
+	id = df_front.4
+	title = df_front.4.t
+	desc = df_front.4.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+	option = {
+		name = df_front.4.a
+		if = { limit = { tag = GER } army_experience = 10 add_war_support = 0.01 }
+	}
+}
+
+country_event = {
+	id = df_front.5
+	title = df_front.5.t
+	desc = df_front.5.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+	option = {
+		name = df_front.5.a
+		if = { limit = { tag = ENG } army_experience = 10 add_war_support = 0.01 }
+	}
+}
+
+country_event = {
+	id = df_front.6
+	title = df_front.6.t
+	desc = df_front.6.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+	option = {
+		name = df_front.6.a
+		if = {
+			limit = { controls_province = 3547 has_war_with = USA }
+			# Forest sector
+			set_country_flag = { flag = DF_defending_3547 days = 30 }
+			51 = { add_province_modifier = { static_modifiers = { DF_hurtgen_positions } days = 30 province = { id = 3547 } } }
+		}
+		hidden_effect = { country_event = { id = df_front.8 days = 30 } }
+	}
+}
+
+country_event = {
+	id = df_front.7
+	title = df_front.7.t
+	desc = df_front.7.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+	option = {
+		name = df_front.7.a
+	}
+}
+
+country_event = {
+	id = df_front.8
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_war_with = USA has_capitulated = no USA = { has_capitulated = no } }
+	immediate = {
+		if = {
+			limit = { controls_province = 3547 }
+			country_event = { id = df_front.9 }
+			USA = { country_event = { id = df_front.9 } }
+		}
+		else_if = {
+			limit = { any_enemy_country = { OR = { tag = USA is_in_faction_with = USA } controls_province = 3547 } }
+			country_event = { id = df_front.10 }
+			USA = { country_event = { id = df_front.10 } }
+		}
+	}
+}
+
+country_event = {
+	id = df_front.9
+	title = df_front.9.t
+	desc = df_front.9.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+	option = {
+		name = df_front.9.a
+		if = { limit = { tag = GER } army_experience = 10 add_war_support = 0.01 }
+	}
+}
+
+country_event = {
+	id = df_front.10
+	title = df_front.10.t
+	desc = df_front.10.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+	option = {
+		name = df_front.10.a
+		if = { limit = { tag = USA } army_experience = 10 add_war_support = 0.01 }
+	}
+}
+
+country_event = {
+	id = df_front.11
+	title = df_front.11.t
+	desc = df_front.11.d
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+	option = {
+		name = df_front.11.a
+	}
+}

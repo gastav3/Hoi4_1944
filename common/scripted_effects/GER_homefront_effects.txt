@@ -63,8 +63,8 @@ GER_homefront_gustloff = {
 # 7. 12 February 1945: women and girls called to auxiliary service with the
 # Volkssturm. Men released from support duties, at a small cost in stability.
 GER_homefront_volkssturm_women = {
-	add_manpower = 5000
-	add_stability = -0.02
+	add_manpower = 9000
+	add_stability = -0.01
 }
 
 # 8. 5 March 1945: the class of 1929 called up, with shortened training.

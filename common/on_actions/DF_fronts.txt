@@ -1,0 +1,88 @@
+on_actions = {
+	on_daily_GER = {
+		effect = {
+			# Allied forces have reached the southern Netherlands. Arnhem is still German.
+			if = {
+				limit = {
+					date > 1944.9.16
+					date < 1944.12.1
+					NOT = { has_country_flag = DF_market_started }
+					has_capitulated = no
+					has_war_with = ENG
+					OR = { controls_province = 9363 any_allied_country = { controls_province = 9363 } }
+					ENG = { has_capitulated = no }
+					any_enemy_country = {
+						OR = { tag = ENG is_in_faction_with = ENG }
+						OR = { controls_province = 6496 controls_province = 11562 }
+					}
+					any_enemy_country = {
+						OR = { tag = ENG tag = USA }
+						divisions_in_state = { state = 35 size > 0 }
+					}
+				}
+				set_country_flag = DF_market_started
+				country_event = { id = df_front.1 }
+				ENG = { country_event = { id = df_front.2 } }
+			}
+			# Aachen and the wooded approaches to Bonn represent the forest sector.
+			if = {
+				limit = {
+					date > 1944.9.18
+					date < 1945.2.11
+					NOT = { has_country_flag = DF_forest_started }
+					has_capitulated = no
+					has_war_with = USA
+					controls_province = 3547
+					USA = {
+						has_capitulated = no
+						OR = {
+							divisions_in_state = { state = 34 size > 0 }
+							divisions_in_state = { state = 35 size > 0 }
+							divisions_in_state = { state = 51 size > 0 }
+						}
+					}
+					any_enemy_country = {
+						OR = { tag = USA is_in_faction_with = USA }
+						OR = { controls_province = 11519 controls_province = 11562 controls_province = 9522 }
+					}
+				}
+				set_country_flag = DF_forest_started
+				country_event = { id = df_front.6 }
+				USA = { country_event = { id = df_front.7 } }
+			}
+
+			if = {
+				limit = { has_country_flag = DF_defending_9363 NOT = { OR = { controls_province = 9363 any_allied_country = { controls_province = 9363 } } } }
+				clr_country_flag = DF_defending_9363
+				36 = { remove_province_modifier = { static_modifiers = { DF_arnhem_reserves } province = { id = 9363 } } }
+				36 = { remove_province_modifier = { static_modifiers = { DF_arnhem_bridges } province = { id = 9363 } } }
+			}
+
+			if = {
+				limit = { has_country_flag = DF_defending_3547 NOT = { controls_province = 3547 } }
+				clr_country_flag = DF_defending_3547
+				51 = { remove_province_modifier = { static_modifiers = { DF_hurtgen_positions } province = { id = 3547 } } }
+			}
+			# Distinct from the army evacuation out of Courland.
+			if = {
+				limit = {
+					date > 1945.1.22
+					date < 1945.1.30
+					has_war_with = SOV
+					has_capitulated = no
+					NOT = { has_country_flag = DF_hannibal_started }
+					OR = { controls_province = 9263 controls_province = 362 }
+					OR = {
+						SOV = { divisions_in_state = { state = 763 size > 0 } }
+						SOV = { divisions_in_state = { state = 5 size > 0 } }
+						has_global_flag = konigsberg_battle
+						NOT = { controls_province = 6332 }
+						SOV = { controls_state = 85 }
+					}
+				}
+				set_country_flag = DF_hannibal_started
+				country_event = { id = df_front.11 }
+			}
+		}
+	}
+}

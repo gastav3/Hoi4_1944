@@ -1,0 +1,368 @@
+war_measures = {
+
+	DF_raise_lehr = {
+		icon = generic_army_support
+		allowed = { original_tag = GER }
+		visible = {
+			has_country_flag = DF_reinforcement_schedule
+			has_war = yes
+			date > 1944.1.4
+		}
+		available = {
+			controls_state = 17
+			has_manpower > 1499
+			has_template = "Panzer-Division2"
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 45
+		ai_will_do = { factor = 1 }
+		cancel_trigger = {
+			OR = {
+				NOT = { controls_state = 17 }
+				has_capitulated = yes
+				has_manpower < 1500
+				NOT = { has_template = "Panzer-Division2" }
+			}
+		}
+		remove_effect = {
+			add_manpower = -1500
+			17 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"Panzer-Lehr-Division\" division_template = \"Panzer-Division2\" start_experience_factor = 0.45 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+		}
+	}
+
+	DF_raise_windhund = {
+		icon = generic_army_support
+		allowed = { original_tag = GER }
+		visible = {
+			has_country_flag = DF_reinforcement_schedule
+			has_war = yes
+			date > 1944.3.27
+		}
+		available = {
+			controls_state = 18
+			has_manpower > 1499
+			has_template = "Panzer-Division2"
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 35
+		ai_will_do = { factor = 1 }
+		cancel_trigger = {
+			OR = {
+				NOT = { controls_state = 18 }
+				has_capitulated = yes
+				has_manpower < 1500
+				NOT = { has_template = "Panzer-Division2" }
+			}
+		}
+		remove_effect = {
+			add_manpower = -1500
+			18 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"116. Panzer-Division (Windhund)\" division_template = \"Panzer-Division2\" start_experience_factor = 0.32 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+		}
+	}
+
+	DF_raise_first = {
+		icon = generic_army_support
+		allowed = { original_tag = GER }
+		visible = {
+			has_country_flag = DF_reinforcement_schedule
+			has_war = yes
+			date > 1944.7.10
+		}
+		available = {
+			controls_state = 65
+			has_manpower > 1599
+			has_tech = motorised_infantry
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 30
+		ai_will_do = { factor = 1 }
+		cancel_trigger = {
+			OR = {
+				NOT = { controls_state = 65 }
+				has_capitulated = yes
+				has_manpower < 1600
+				# Shared brigade template is created at deployment.
+			}
+		}
+		remove_effect = {
+			add_manpower = -1600
+			if = {
+				limit = { NOT = { has_template = "Panzer-Brigade" } }
+				division_template = {
+					name = "Panzer-Brigade"
+					regiments = {
+						medium_armor = { x = 0 y = 0 }
+						motorized = { x = 1 y = 0 }
+						motorized = { x = 1 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+			}
+			65 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"Panzer-Brigade 101\" division_template = \"Panzer-Brigade\" start_experience_factor = 0.15 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+			65 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"Panzer-Brigade 102\" division_template = \"Panzer-Brigade\" start_experience_factor = 0.15 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+			65 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"Panzer-Brigade 103\" division_template = \"Panzer-Brigade\" start_experience_factor = 0.15 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+			65 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"Panzer-Brigade 104\" division_template = \"Panzer-Brigade\" start_experience_factor = 0.15 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+		}
+	}
+
+	DF_raise_second = {
+		icon = generic_army_support
+		allowed = { original_tag = GER }
+		visible = {
+			has_country_flag = DF_reinforcement_schedule
+			has_war = yes
+			date > 1944.8.9
+		}
+		available = {
+			controls_state = 59
+			has_manpower > 1199
+			has_tech = motorised_infantry
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 30
+		ai_will_do = { factor = 1 }
+		cancel_trigger = {
+			OR = {
+				NOT = { controls_state = 59 }
+				has_capitulated = yes
+				has_manpower < 1200
+				# Shared brigade template is created at deployment.
+			}
+		}
+		remove_effect = {
+			add_manpower = -1200
+			if = {
+				limit = { NOT = { has_template = "Panzer-Brigade" } }
+				division_template = {
+					name = "Panzer-Brigade"
+					regiments = {
+						medium_armor = { x = 0 y = 0 }
+						motorized = { x = 1 y = 0 }
+						motorized = { x = 1 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+			}
+			59 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"Panzer-Brigade 105\" division_template = \"Panzer-Brigade\" start_experience_factor = 0.15 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+			59 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"Panzer-Brigade 106\" division_template = \"Panzer-Brigade\" start_experience_factor = 0.15 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+			59 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"Panzer-Brigade 107\" division_template = \"Panzer-Brigade\" start_experience_factor = 0.15 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+		}
+	}
+
+	DF_raise_third = {
+		icon = generic_army_support
+		allowed = { original_tag = GER }
+		visible = {
+			has_country_flag = DF_reinforcement_schedule
+			has_war = yes
+			date > 1944.8.24
+		}
+		available = {
+			controls_state = 64
+			has_manpower > 1199
+			has_tech = motorised_infantry
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 30
+		ai_will_do = { factor = 1 }
+		cancel_trigger = {
+			OR = {
+				NOT = { controls_state = 64 }
+				has_capitulated = yes
+				has_manpower < 1200
+				# Shared brigade template is created at deployment.
+			}
+		}
+		remove_effect = {
+			add_manpower = -1200
+			if = {
+				limit = { NOT = { has_template = "Panzer-Brigade" } }
+				division_template = {
+					name = "Panzer-Brigade"
+					regiments = {
+						medium_armor = { x = 0 y = 0 }
+						motorized = { x = 1 y = 0 }
+						motorized = { x = 1 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+			}
+			64 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"Panzer-Brigade 108\" division_template = \"Panzer-Brigade\" start_experience_factor = 0.15 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+			64 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"Panzer-Brigade 109\" division_template = \"Panzer-Brigade\" start_experience_factor = 0.15 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+			64 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"Panzer-Brigade 110\" division_template = \"Panzer-Brigade\" start_experience_factor = 0.15 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+		}
+	}
+
+	DF_raise_kurmark = {
+		icon = generic_army_support
+		allowed = { original_tag = GER }
+		visible = {
+			has_country_flag = DF_reinforcement_schedule
+			has_war = yes
+			date > 1945.1.30
+		}
+		available = {
+			controls_state = 64
+			has_manpower > 1499
+			has_template = "Panzergrenadier"
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 14
+		ai_will_do = { factor = 1 }
+		cancel_trigger = {
+			OR = {
+				NOT = { controls_state = 64 }
+				has_capitulated = yes
+				has_manpower < 1500
+				NOT = { has_template = "Panzergrenadier" }
+			}
+		}
+		remove_effect = {
+			add_manpower = -1500
+			64 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"Panzergrenadier-Division Kurmark\" division_template = \"Panzergrenadier\" start_experience_factor = 0.2 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+		}
+	}
+
+	DF_raise_muncheberg = {
+		icon = generic_army_support
+		allowed = { original_tag = GER }
+		visible = {
+			has_country_flag = DF_reinforcement_schedule
+			has_war = yes
+			date > 1945.3.4
+		}
+		available = {
+			controls_state = 64
+			has_manpower > 1499
+			has_template = "Panzer-Division2"
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 14
+		ai_will_do = { factor = 1 }
+		cancel_trigger = {
+			OR = {
+				NOT = { controls_state = 64 }
+				has_capitulated = yes
+				has_manpower < 1500
+				NOT = { has_template = "Panzer-Division2" }
+			}
+		}
+		remove_effect = {
+			add_manpower = -1500
+			64 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"Panzer-Division Müncheberg\" division_template = \"Panzer-Division2\" start_experience_factor = 0.25 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+		}
+	}
+
+	DF_raise_clausewitz = {
+		icon = generic_army_support
+		allowed = { original_tag = GER }
+		visible = {
+			has_country_flag = DF_reinforcement_schedule
+			has_war = yes
+			date > 1945.4.3
+		}
+		available = {
+			controls_state = 59
+			has_manpower > 1499
+			has_template = "Panzer-Division2"
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 7
+		ai_will_do = { factor = 1 }
+		cancel_trigger = {
+			OR = {
+				NOT = { controls_state = 59 }
+				has_capitulated = yes
+				has_manpower < 1500
+				NOT = { has_template = "Panzer-Division2" }
+			}
+		}
+		remove_effect = {
+			add_manpower = -1500
+			59 = {
+				create_unit = {
+					owner = GER
+					division = "name = \"Panzer-Division Clausewitz\" division_template = \"Panzer-Division2\" start_experience_factor = 0.18 start_equipment_factor = 0.0 start_manpower_factor = 0.1"
+				}
+			}
+		}
+	}
+}

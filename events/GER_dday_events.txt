@@ -4,14 +4,83 @@
 
 add_namespace = ger_dday
 
-# 1. The invasion beaten back (flavour only)
+# 1. The invasion beaten back
 country_event = {
 	id = ger_dday.1
 	title = ger_dday.1.t
 	desc = ger_dday.1.d
 	picture = GFX_report_event_GER_dday_repelled
 	is_triggered_only = yes
+	fire_only_once = yes
 	option = {
 		name = ger_dday.1.a
+		add_political_power = 75
+		add_war_support = 0.05
+		add_stability = 0.03
+		army_experience = 25
+		add_command_power = 25
+		add_timed_idea = { idea = GER_dday_atlantic_wall_holds days = 30 }
+		# Salvage from the beaches is independent of reserve stockpile losses.
+		add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 3000 producer = USA }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 180 producer = ENG }
+		add_equipment_to_stockpile = { type = anti_tank_equipment_2 amount = 15 producer = ENG }
+		add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 10 producer = USA }
+		add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 30 producer = USA }
+	}
+}
+
+# Only the one-shot German recovery check dispatches this event.
+country_event = {
+	id = ger_dday.2
+	title = ger_dday.2.t
+	desc = ger_dday.2.d
+	picture = GFX_report_event_GER_dday_repelled
+	is_triggered_only = yes
+	trigger = { has_war_with = GER NOT = { has_country_flag = GER_dday_defeat_applied } }
+	immediate = { set_country_flag = GER_dday_defeat_applied }
+
+	option = {
+		name = ger_dday.2.a
+		trigger = { OR = { tag = ENG tag = USA } }
+		add_war_support = -0.05
+		add_stability = -0.02
+		add_political_power = -35
+		add_manpower = -6000
+		custom_effect_tooltip = ger_dday.2.lead_tt
+		hidden_effect = {
+			set_temp_variable = { df_dday_need = 1600 }
+			set_temp_variable = { df_dday_support = 100 }
+			GER_dday_abandon_stores = yes
+		}
+	}
+
+	option = {
+		name = ger_dday.2.a
+		trigger = { tag = CAN }
+		add_war_support = -0.05
+		add_stability = -0.02
+		add_political_power = -25
+		add_manpower = -2000
+		custom_effect_tooltip = ger_dday.2.can_tt
+		hidden_effect = {
+			set_temp_variable = { df_dday_need = 500 }
+			set_temp_variable = { df_dday_support = 35 }
+			GER_dday_abandon_stores = yes
+		}
+	}
+
+	option = {
+		name = ger_dday.2.a
+		trigger = { NOT = { OR = { tag = ENG tag = USA tag = CAN } } }
+		add_war_support = -0.05
+		add_stability = -0.02
+		add_political_power = -15
+		add_manpower = -1000
+		custom_effect_tooltip = ger_dday.2.other_tt
+		hidden_effect = {
+			set_temp_variable = { df_dday_need = 300 }
+			set_temp_variable = { df_dday_support = 20 }
+			GER_dday_abandon_stores = yes
+		}
 	}
 }

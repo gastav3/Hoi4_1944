@@ -114,7 +114,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 56
 		}
-		location = 9958
+		location = 7656
 		division_template = "Juntuán"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.5
@@ -125,7 +125,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 68
 		}
-		location = 9958
+		location = 7656
 		division_template = "Juntuán"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.5
@@ -149,7 +149,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 69
 		}
-		location = 1004
+		location = 1603
 		division_template = "Juntuán"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.5
@@ -171,7 +171,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 205
 		}
-		location = 1004
+		location = 1603
 		division_template = "Juntuán"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9

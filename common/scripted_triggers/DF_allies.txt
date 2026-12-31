@@ -1,0 +1,93 @@
+DF_oil_war = {
+    has_capitulated = no
+    country_exists = ROM
+    has_war_with = ROM
+    NOT = { is_in_faction_with = ROM }
+    ROM = { has_capitulated = no }
+}
+DF_oil_secure = {
+    controls_province = 3663
+    controls_state = 46
+}
+DF_finnish_front = {
+    has_war_with = SOV
+    has_capitulated = no
+    SOV = { has_capitulated = no }
+    NOT = { has_decision = FIN_surrender_soviet }
+}
+DF_tali_line = {
+    controls_province = 6082
+    controls_province = 9183
+}
+DF_rsi_partner = {
+    country_exists = ITA
+    has_capitulated = no
+    ITA = {
+        has_country_flag = ITA_rsi_cw_flag
+        has_capitulated = no
+        is_in_faction_with = GER
+        has_war_together_with = GER
+        OR = { has_war_with = ENG has_war_with = USA }
+    }
+}
+DF_gothic_passes = {
+    OR = { GER = { controls_province = 6985 } ITA = { controls_province = 6985 } }
+    OR = { GER = { controls_province = 3976 } ITA = { controls_province = 3976 } }
+    161 = { OR = { is_controlled_by = ITA is_controlled_by = GER } }
+}
+
+DF_sector_158 = {
+    OR = { divisions_in_state = { state = 158 size > 0 } ITA = { divisions_in_state = { state = 158 size > 0 } } }
+    any_enemy_country = {
+        OR = { tag = USA tag = ENG is_in_faction_with = ENG is_in_faction_with = USA }
+        divisions_in_state = { state = 158 size > 0 }
+    }
+}
+
+DF_sector_159 = {
+    OR = { divisions_in_state = { state = 159 size > 0 } ITA = { divisions_in_state = { state = 159 size > 0 } } }
+    any_enemy_country = {
+        OR = { tag = USA tag = ENG is_in_faction_with = ENG is_in_faction_with = USA }
+        divisions_in_state = { state = 159 size > 0 }
+    }
+}
+
+DF_sector_160 = {
+    OR = { divisions_in_state = { state = 160 size > 0 } ITA = { divisions_in_state = { state = 160 size > 0 } } }
+    any_enemy_country = {
+        OR = { tag = USA tag = ENG is_in_faction_with = ENG is_in_faction_with = USA }
+        divisions_in_state = { state = 160 size > 0 }
+    }
+}
+
+DF_sector_161 = {
+    OR = { divisions_in_state = { state = 161 size > 0 } ITA = { divisions_in_state = { state = 161 size > 0 } } }
+    any_enemy_country = {
+        OR = { tag = USA tag = ENG is_in_faction_with = ENG is_in_faction_with = USA }
+        divisions_in_state = { state = 161 size > 0 }
+    }
+}
+
+DF_sector_162 = {
+    OR = { divisions_in_state = { state = 162 size > 0 } ITA = { divisions_in_state = { state = 162 size > 0 } } }
+    any_enemy_country = {
+        OR = { tag = USA tag = ENG is_in_faction_with = ENG is_in_faction_with = USA }
+        divisions_in_state = { state = 162 size > 0 }
+    }
+}
+
+DF_sector_2 = {
+    OR = { divisions_in_state = { state = 2 size > 0 } ITA = { divisions_in_state = { state = 2 size > 0 } } }
+    any_enemy_country = {
+        OR = { tag = USA tag = ENG is_in_faction_with = ENG is_in_faction_with = USA }
+        divisions_in_state = { state = 2 size > 0 }
+    }
+}
+
+DF_sector_157 = {
+    OR = { divisions_in_state = { state = 157 size > 0 } ITA = { divisions_in_state = { state = 157 size > 0 } } }
+    any_enemy_country = {
+        OR = { tag = USA tag = ENG is_in_faction_with = ENG is_in_faction_with = USA }
+        divisions_in_state = { state = 157 size > 0 }
+    }
+}

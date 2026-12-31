@@ -1,0 +1,17 @@
+add_namespace = df_marg
+
+country_event = {
+	id = df_marg.1
+	title = df_marg.1.t
+	desc = df_marg.1.d
+	is_triggered_only = yes
+	option = { name = df_marg.1.a }
+}
+
+country_event = {
+	id = df_marg.2
+	title = df_marg.2.t
+	desc = df_marg.2.d
+	is_triggered_only = yes
+	option = { name = df_marg.2.a }
+}

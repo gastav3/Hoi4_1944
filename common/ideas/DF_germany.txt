@@ -1,0 +1,27 @@
+ideas = {
+	country = {
+		GER_df_refinery_teams = {
+			picture = generic_stockpile_fuel
+			modifier = {
+				repair_speed_synthetic_refinery_factor = 0.50
+				fuel_gain_factor_from_states = 0.10
+				production_speed_synthetic_refinery_factor = 0.15
+			}
+		}
+		GER_df_replacement_drafts = {
+			picture = generic_supply_lines
+			modifier = {
+				army_morale_factor = 0.05
+				land_reinforce_rate = 0.02
+			}
+		}
+		GER_df_garrison_coordination = {
+			picture = generic_secret_police
+			modifier = {
+				required_garrison_factor = -0.10
+				resistance_damage_to_garrison = -0.05
+				resistance_target = -0.05
+			}
+		}
+	}
+}

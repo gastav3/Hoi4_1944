@@ -1,6 +1,7 @@
 war_measures = {
 
 	FIN_surrender_soviet = {
+		# Tali buys a week only if talks have not started and the line still holds.
 
 		icon = generic_prepare_civil_war
 
@@ -10,12 +11,17 @@ war_measures = {
 			}
 
 		available = {
+			OR = { NOT = { has_country_flag = DF_tali_respite } surrender_progress > 0.2 NOT = { DF_tali_line = yes } }
 
 			has_war_with = SOV
 			OR = {
 
 				FIN = { check_variable = { surrender_progress > FIN_surrender_limit } }
-				GER = { surrender_progress > 0.05 }
+				# German losses alone should not trigger talks after the Axis takes Leningrad.
+				AND = {
+					GER = { surrender_progress > 0.05 }
+					SOV = { controls_province = 3151 }
+				}
 			}
 			date > 1944.7.25
 
@@ -71,7 +77,7 @@ war_measures = {
 
 
 		complete_effect = {
-				#GER = { country_event = finland.switch.side.1 }
+				GER = { country_event = finland.switch.side.1 }
 				every_country = {
 					limit = {
 							has_war = yes

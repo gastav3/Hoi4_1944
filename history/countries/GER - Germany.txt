@@ -3345,6 +3345,8 @@ if = {
 
 
 		
+	set_country_flag = DF_reinforcement_schedule
+	set_country_flag = DF_historical_arrivals
 	## Added equipment here instead. so the units dont have 100% from start but can still resupply
 	
 	if = {
@@ -3361,7 +3363,7 @@ if = {
 
 	add_equipment_to_stockpile = {
 		type = infantry_equipment_1
-		amount = 9000
+		amount = 14500
 	}
 
 	add_equipment_to_stockpile = {
@@ -3371,19 +3373,19 @@ if = {
 
 	add_equipment_to_stockpile = {
 		type = infantry_equipment_2
-		amount = 1100
+		amount = 5600
 		producer = SOV
 	}
 
 	add_equipment_to_stockpile = {
 		type = infantry_equipment_2
-		amount = 1100
+		amount = 5600
 		producer = ITA
 	}
 
 	add_equipment_to_stockpile = {
 		type = infantry_equipment_1
-		amount = 7000
+		amount = 8500
 		producer = FRA
 	}
 
@@ -3401,7 +3403,7 @@ if = {
 
 	add_equipment_to_stockpile = {
         type = support_equipment_1
-        amount = 1410
+        amount = 1910
     }
 
 	add_equipment_to_stockpile = {
@@ -3426,7 +3428,7 @@ if = {
 
 	add_equipment_to_stockpile = {
         type = anti_air_equipment_1
-        amount = 540
+        amount = 940
     }
 
 	add_equipment_to_stockpile = {
@@ -3446,7 +3448,7 @@ if = {
 
 	add_equipment_to_stockpile = {
         type = mechanized_equipment_2
-        amount = 400
+        amount = 500
     }
 
 	add_equipment_to_stockpile = {

@@ -104,7 +104,7 @@ ration_army_fuel = {
 	fire_only_once = no
 	days_remove = 60
 	days_re_enable = 30
-	cost = 50
+	cost = 25
 
 	ai_will_do = {
 		base = 1
@@ -152,7 +152,7 @@ ration_airforce_fuel = {
 	fire_only_once = no
 	days_remove = 60
 	days_re_enable = 30
-	cost = 50
+	cost = 25
 
 	ai_will_do = {
 		base = 1
@@ -185,6 +185,27 @@ ration_airforce_fuel = {
 	
 
 	
+ration_navy_fuel = {
+	icon = generic_naval
+	visible = { has_war = yes has_navy_size = { size > 0 } }
+	available = {
+		has_war = yes
+		OR = { has_idea = tot_economic_mobilisation has_idea = totaler_krieg_economy }
+	}
+	cost = 10
+	days_remove = 60
+	days_re_enable = 30
+	fire_only_once = no
+	ai_will_do = {
+		base = 1
+		modifier = { factor = 0 fuel_ratio > 0.33 }
+	}
+	modifier = {
+		navy_fuel_consumption_factor = -0.05
+		navy_max_range_factor = -0.10
+	}
+}
+
 	siphon_gas = { #get more fuel
 
 		visible = { 

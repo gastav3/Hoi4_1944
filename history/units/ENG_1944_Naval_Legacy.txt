@@ -456,7 +456,7 @@ units = {
 	### FAR EAST ###			
 	fleet = {
 		name = "Far East Command"
-		naval_base = 12299 # Singapore
+		naval_base = 10201 # Trincomalee
 		task_force = {				
 			name = "East Indies Fleet"				# CO: Leatham
 			location = 10201 # Trincomalee, Ceylon

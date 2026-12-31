@@ -704,7 +704,8 @@ GER_MEC_01 = {
 		933 = { "Fallschirm-Panzergrenadier-Division 2 Hermann Göring" }
 		936 = { "Führer-Begleit-Division" }
 		935 = { "Führer-Grenadier-Division" }
-		934 = { "Panzer-Grenadier-Division Kurmark" }
+
+		# Reserved for the 1944 reinforcement schedule (934)
 		
 		# put all divisions titled "Panzergrenadier" in this list to avoid confusion, even though some (GD, Brandenburg, etc) were full Panzer Divisions in organization.
 		
@@ -1068,14 +1069,18 @@ GER_Arm_01 =
 		26 = { "%d. Panzer-Division" }
 		27 = { "%d. Panzer-Division" }
 		693 = { "Fallschirm-Pz-Div. 'Hermann Göring'" }
-		130 = { "Panzer-Lehr-Division" }
-		116 = { "%d. Panzer-Division" }
+
+		# Reserved for the 1944 reinforcement schedule (130)
+
+		# Reserved for the 1944 reinforcement schedule (116)
 		60 = { "Panzer-Division 'Feldherrnhalle 1'" }
 		232 = { "%d. Panzer-Division" }
 		85 = { "Panzer-Division 'Holstein'" }
-		88 = { "Panzer-Division 'Müncheberg'" }
+
+		# Reserved for the 1944 reinforcement schedule (88)
 		61 = { "Panzer-Division 'Feldherrnhalle 2'" }
-		233 = { "Panzer-Division 'Clausewitz'" }
+
+		# Reserved for the 1944 reinforcement schedule (233)
 	
 		# deleted Panzer-Division 'Kurmark' because it is actually just an erroneous name for PzG Div Kurmark in some postwar literature
 		# deleted Panzer-Division 'Kempf' as it was a temporary adhoc grouping of army tanks and SS infantry for the Polish campaign, which was quickly broken up after and absorbed by 10. Panzer-Division
@@ -1339,11 +1344,11 @@ GER_SS_01 = {
 		1 = { "%d. SS-Division 'Leibstandarte Adolf Hitler'" }
 		2 = { "%d. SS-Division 'Das Reich'" }
 		3 = { "%d. SS-Division 'Totenkopf'" }
-		4 = { "%d. SS-Division 'Polizei'" }
+		4 = { "Kampfgruppe 'Polizei'" }
 		5 = { "%d. SS-Division 'Wiking'" } # added: docs/CHANGELOG.md section 10
-		6 = { "%d. SS-Division 'Nord'" }
-		7 = { "%d. SS-Division 'Prinz Eugen'" }
-		8 = { "%d. SS-Division 'Florian Geyer'" }
+		6 = { "6. SS-Gebirgs-Division 'Nord'" }
+		7 = { "7. SS-Gebirgs-Division 'Prinz Eugen'" }
+		8 = { "8. SS-Kavallerie-Division 'Florian Geyer'" }
 		9 = { "%d. SS-Division 'Hohenstaufen'" }
 		10 = { "%d. SS-Division 'Frundsberg'" }
 		11 = { "%d. SS-Division 'Nordland'" }
@@ -1353,11 +1358,11 @@ GER_SS_01 = {
 		16 = { "%d. SS-Division 'Reichsführer-SS'" }
 		17 = { "%d. SS-Division 'Götz von Berlichingen'" }
 		18 = { "%d. SS-Division 'Horst Wessel'" }
-		21 = { "%d. SS-Division 'Skanderbeg'" }
-		22 = { "%d. SS-Division 'Maria Theresia'" }
-		24 = { "%d. SS-Division 'Karstjäger'" }
-		25 = { "%d. SS-Division 'Hunyadi' (ungarische Nr. 1)" }
-		26 = { "%d. SS-Division (ungarische Nr. 2)" }
+		21 = { "SS-Verband %d" }
+		22 = { "SS-Verband %d" }
+		24 = { "SS-Verband %d" }
+		25 = { "SS-Verband %d" }
+		26 = { "SS-Verband %d" }
 		29 = { "%d. SS-Division RONA (russische Nr. 1)" }
 		30 = { "%d. SS-Division (russisch Nr. 2)" }
 		31 = { "%d. SS-Division" }

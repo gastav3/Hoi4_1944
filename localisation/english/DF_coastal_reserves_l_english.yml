@@ -1,0 +1,5 @@
+﻿l_english:
+ GER_release_coastal_reserves:0 "Release the Coastal Reserves"
+ GER_release_coastal_reserves_desc:0 "Two weeks have passed since the last Allied foothold fell. We can now send some of the coastal reserves back to the replacement depots. For the next month the remaining garrisons will have to cover longer stretches of beach. This decision is available for 60 days after it unlocks."
+ GER_release_coastal_reserves_tt:0 "Coastal provinces in Normandy, Brittany, Pas-de-Calais and Flanders suffer §R−5% defence§! for §Y30 days§!."
+ DF_reduced_garrison:0 "Reduced Coastal Garrison"

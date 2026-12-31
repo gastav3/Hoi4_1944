@@ -1,0 +1,9 @@
+# Called only after a successful creation. Calculate the exact manpower delta
+# so changes in the player's existing template do not create free personnel.
+DF_charge_cadre = {
+	subtract_from_temp_variable = { df_charge = deployed_army_manpower_k }
+	multiply_temp_variable = { df_charge = 1000 }
+	add_manpower = df_charge
+	# A model-specific debit can silently fail when only another model is stocked.
+	add_equipment_to_stockpile = { type = infantry_equipment amount = -5 }
+}

@@ -7,9 +7,9 @@
 # price, the fuel, the fear; the bridge collapses 10 days later (event
 # ger_remagen.2), as it did on 17 March 1945, ten days after its capture.
 GER_remagen_destroy_the_bridge = {
-	add_political_power = -25
+	add_political_power = -10
 	add_fuel = -2000
-	add_stability = -0.02
+	add_stability = -0.005
 	hidden_effect = { country_event = { id = ger_remagen.2 days = 10 } }
 }
 

@@ -1,0 +1,8 @@
+﻿l_english:
+ df_plot_limited:0 "Confine the inquiry to the immediate conspirators."
+ df_plot_limited_tt:0 "The order to investigate Rommel will not be issued. Kluge may still be recalled from the Western Front in August."
+ df_plot_investigate:0 "Extend the investigation to the officer corps."
+ df_plot_investigate_tt:0 "Political authority shifts away from the army. Kluge faces recall in August and the investigation threatens Rommel in October. Manstein is not implicated."
+ df_plot.1.t:0 "The Recall of Field Marshal von Kluge"
+ df_plot.1.d:0 "Günther von Kluge has been relieved of his western command. Under suspicion and ordered to report to headquarters, he took his own life on the return journey. His final letter urged a negotiated end to the war in the West."
+ df_plot.1.a:0 "Inform the western command."
